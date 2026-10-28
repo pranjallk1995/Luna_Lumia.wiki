@@ -1,0 +1,87 @@
+## Start
+
+Start [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia) first and wait until it is healthy. Sentia runs
+the PostgreSQL server that holds Lumia's `lunalumia` database, serves the models,
+and creates the shared `luna_sentia_network` every Luna app joins. Lumia has no
+database of its own: started before Sentia is healthy, it cannot reach its
+data and keeps restarting until it can.
+
+```sh
+cd ../Luna_Sentia
+docker compose up -d --wait postgres ollama adminer
+docker compose run --rm postgres-init   # creates the lunalumia role and database
+docker compose ps                       # postgres and ollama must show (healthy)
+```
+
+See [Is Sentia healthy?](https://github.com/pranjallk1995/Luna_Sentia#is-sentia-healthy) if they do not.
+
+To start Sentia and every Luna app together, with or without Compose Watch, use
+`../luna.sh start [--watch]`; see the
+[Sentia README](https://github.com/pranjallk1995/Luna_Sentia#start-everything).
+
+Copy the example environment file and fill in the placeholders:
+
+```sh
+cp .env.example .env
+```
+
+`LUNALUMIA_API_TOKEN` is a shared secret between the UI and the MCP server, not a key issued by any service. Generate your own random value of at least 32 characters:
+
+```sh
+openssl rand -hex 32
+```
+
+Separate multiple emails with commas. `MCP_PUBLIC_URL` is optional and defaults to `http://localhost:18002`; set it to your public HTTPS origin when the server is exposed (plain HTTP is accepted only for localhost).
+
+### Sign-in
+
+Lumia signs people in through Luna Sentia's single sign-on: one Google sign-in at
+Sentia opens every Luna app, and **Sign out** in any app signs out of all of them.
+Lumia needs no Google client of its own. Set in `.env`:
+
+- `LUNA_SSO_URL`: Sentia's public sign-on address (`SENTIA_AUTH_PUBLIC_URL` in
+  Sentia's `.env`), for example `https://auth.lunaapps.fyi`.
+- `LUNA_SSO_INTERNAL_URL`: `http://luna-sentia-auth:8000`, where Lumia checks
+  sessions over `luna_sentia_network`.
+- `LUNALUMIA_ALLOWED_EMAILS`: the accounts allowed into Lumia, checked
+  after Sentia confirms who is signed in.
+
+Sentia's auth service must be healthy before Lumia can sign anyone in; see
+[Single sign-on](https://github.com/pranjallk1995/Luna_Sentia#single-sign-on) for its setup.
+
+Start Lumia:
+
+```sh
+docker compose up --build
+```
+
+Open:
+
+- UI: <http://127.0.0.1:18503>
+- Health: <http://127.0.0.1:18002/health>
+- MCP: <http://127.0.0.1:18002/mcp>
+- Favicon: <http://127.0.0.1:18002/favicon.ico>
+- Icons: `/icons/icon-{48,96,192,512}.png`
+
+| Setting | Default |
+| --- | --- |
+| Database | `lunalumia` |
+| Username | `lunalumia` |
+| Password | `lunalumia-dev` when unset |
+| Database host | `luna-sentia-db` |
+| Timezone | `Asia/Kolkata` |
+
+The API token and email allowlist have no defaults. Keep localhost port `18002` private, and do not expose MCP without an authenticated gateway or authorization server.
+
+## Codex MCP configuration (optional)
+
+```toml
+[mcp_servers.lunalumia]
+url = "http://127.0.0.1:18002/mcp"
+enabled = true
+required = false
+startup_timeout_sec = 20
+tool_timeout_sec = 60
+```
+
+Reload tasks that predate a newly added server or tool.

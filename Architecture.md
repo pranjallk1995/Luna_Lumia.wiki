@@ -1,0 +1,81 @@
+## Architecture
+
+### Luna ecosystem
+
+![Luna ecosystem architecture](https://github.com/pranjallk1995/Luna_Lumia/raw/main/docs/images/luna-ecosystem.svg)
+
+Every Luna app is a Streamlit UI plus a FastMCP service on Luna Sentia's
+`luna_sentia_network`: its data lives in Sentia's PostgreSQL, people sign in
+through Sentia's `auth`, and model calls go to Sentia's Ollama. Orange lines are
+Visia image URLs that other apps use: food images for Vita and room images for
+Lumia. Grey dashed lines are planned links into Fiora: tax details from Lexia,
+and transaction image and icon URLs from Visia.
+
+| Component | Technology | Purpose |
+| --- | --- | --- |
+| UI | Streamlit | Lights, rooms, groups, schemes, schedules, and responsive controls |
+| HTTP and MCP | FastMCP custom routes + tools | UI endpoints and conversational operations |
+| Devices | Python + `pywizlight` | LAN discovery and direct WiZ control |
+| Playback and workers | Python services | Sequence interpolation and recurring schedules |
+| Database | PostgreSQL 17 in Luna Sentia (`luna-sentia-db`) | Devices, membership, images, schemes, and schedules |
+| Network | `luna_sentia_network` (external) | Private discovery shared with other Luna apps, created by Luna Sentia |
+
+Unique aliases: `luna-lumia-mcp` and `luna-lumia-ui`.
+
+```text
+Streamlit UI or MCP client
+        -> Luna Lumia MCP/API
+        -> application services + PostgreSQL
+        -> WiZ bulbs on the local network
+```
+
+Transport handlers call the `LumiaService` facade instead of SQL or device adapters directly. Lumia's database lives in Luna Sentia's PostgreSQL, which is not published to the host.
+
+## Data model
+
+### `lights`
+
+One row per discovered or manually added light. It stores the editable name,
+unique IP address, optional unique MAC address, protocol, last known power,
+brightness, RGB color, color temperature, reachability, last-seen time, creation
+time, and optional background-image URL. Status refreshes update the cached
+device state; the database remains the inventory source of truth.
+
+### `light_groups` and `group_members`
+
+`light_groups` stores both rooms and reusable groups, including their names,
+kind, and optional background image. `group_members` joins lights to those
+collections. `kind` and `membership_kind` distinguish exclusive room membership
+from overlapping groups; a partial unique index ensures that each light belongs
+to at most one room.
+
+### `room_images`
+
+Canonical room keys mapped to HTTP(S) Luna Visia image URLs. These defaults give
+new rooms a suitable image without copying image data into Lumia. Stored light
+or room overrides take priority over the canonical mapping.
+
+### `scenes` and `transitions`
+
+`scenes` stores both solid and sequence schemes. Solid rows contain color or
+temperature and brightness; sequence rows keep ordered steps in JSON plus their
+loop setting. `transitions` stores reusable duration and easing definitions.
+Preset flags distinguish built-in definitions from user-created ones.
+
+### `schedules` and `location`
+
+`schedules` stores recurring schedules and alarms: target type and ID, action,
+optional scheme, selected weekdays, enabled state, last-run date, and either a
+fixed time or sunrise/sunset mode with an offset. `location` is a singleton row
+containing the name and coordinates required for solar calculations.
+
+### `weather_days`, `weather_schemes`, and `weather_automation`
+
+`weather_days` stores one report per date: location, summary, source, and the
+day's periods in JSON. `weather_schemes` maps each condition and day/night slot
+to a scheme; a slot whose scheme is deleted falls back to its built-in.
+`weather_automation` is a singleton holding whether automation is on, its
+target, and the last weather it applied.
+
+The idempotent schema in `mcp/app/data/database.py` applies additive upgrades at
+startup.

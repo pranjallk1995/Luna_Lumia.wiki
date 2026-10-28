@@ -1,1 +1,86 @@
-Welcome to the Luna_Lumia wiki!
+![Docker required](https://img.shields.io/badge/Docker-required-2496ED?logo=docker&logoColor=white)
+![Docker Compose v2](https://img.shields.io/badge/Docker_Compose-v2-2496ED?logo=docker&logoColor=white)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Luna Sentia required](https://img.shields.io/badge/Luna_Sentia-required-6C5CE7?logo=docker&logoColor=white)
+![PostgreSQL in Luna Sentia](https://img.shields.io/badge/PostgreSQL-in_Luna_Sentia-4169E1?logo=postgresql&logoColor=white)
+![Status: usable](https://img.shields.io/badge/Status-usable-2EA043)
+
+## Control, Automate, and Manage your Smart Lights using LLMs
+
+> **Work in progress:** Luna Lumia is a local-first and desktop-first smart-light controller under active development.
+
+Luna Lumia combines Streamlit, FastMCP, PostgreSQL (in Luna Sentia), and direct local WiZ control. It runs beside [Luna Visia](https://github.com/pranjallk1995/Luna_Visia) and [Luna Vita](https://github.com/pranjallk1995/Luna_Vita) on the shared private Docker network created by [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia) while keeping its services, ports, and database separate.
+
+> **Requires Luna Sentia, running and healthy:** Luna Lumia keeps its data in Luna Sentia's PostgreSQL (`luna-sentia-db`) and joins Sentia's `luna_sentia_network`; it has no database of its own. Start [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia) first and wait until its `postgres` and `ollama` services report healthy, as described under [Start](Getting-Started#start).
+
+<p align="center">
+  <img src="https://github.com/pranjallk1995/Luna_Lumia/raw/main/docs/images/showcase.png" alt="Luna Lumia dashboard controlled from a chat assistant">
+  <img src="https://github.com/pranjallk1995/Luna_Lumia/raw/main/docs/images/showcase-schemes.png" alt="Luna Lumia scheme library with built-in lighting schemes">
+</p>
+
+Lumia discovers compatible bulbs, stores their IP and normalized MAC addresses, and controls power, brightness, RGB color, and white temperature. Rooms, groups, schemes, transitions, schedules, and alarms persist in PostgreSQL and are available to MCP clients. The initial `Living room light` is seeded at `192.168.1.8`.
+
+## Current features
+
+### Lights and network discovery
+
+- Discover WiZ bulbs without adding them automatically.
+- Persist IP and normalized MAC addresses so known bulbs can be reconciled after DHCP changes.
+- Rename, delete, and refresh lights on demand.
+- Control one light, a room/group, or all lights.
+- Set power, brightness, RGB color, or white temperature from 2200-6500 K.
+- Apply UI changes immediately. Lumia does not continuously poll bulbs in the background.
+
+### Rooms, groups, and images
+
+- Put each light in at most one room and in multiple reusable groups.
+- Add or remove memberships without deleting lights.
+- Rename rooms and groups with validated names up to 30 characters.
+- Display Luna Visia images through immutable public URLs.
+- Infer images from room or member-light names while preserving the available image scheme.
+- Set and clear light or room image overrides through MCP tools.
+
+### Schemes and transitions
+
+- Create solid RGB or white-temperature schemes.
+- Build 2-24 step sequences with brightness, hold times, transitions, and optional looping.
+- Apply schemes to all lights, one light, or a room/group.
+- Protect built-in presets while allowing user schemes and transitions to be edited or deleted.
+
+Built-in solids: Focus, Daylight, Reading, Bedtime, Warm evening, Night light. Built-in sequences: Pulse, Candle light, Fireplace, Party, Ocean, Sunrise. Built-in transitions: Instant, Flicker, Quick fade, Smooth, Slow fade, Long fade.
+
+### Weather
+
+- An internet-connected LLM looks up the forecast and stores the day's weather as
+  periods (start time + condition, with optional temperature, rain chance, cloud
+  cover, humidity, wind, and description).
+- 14 built-in `Weather · …` schemes cover clear, partly cloudy, cloudy, fog, rain,
+  thunderstorm, and snow, by day and by night. Day and night follow sunrise and
+  sunset at the saved location, or 06:00-18:00 without one.
+- Any scheme can replace a built-in for a condition; the Library shows a
+  **Weather** badge on schemes in use for the weather.
+- Optional automation applies the matching scheme each time the weather or
+  day/night changes. By default it only changes lights that are already on.
+
+### Schedules and alarms
+
+- Create recurring on, off, or scheme actions.
+- Target all lights, one light, or a room/group.
+- Select weekdays and pause schedules without deleting them.
+- Run at fixed times or relative to sunrise or sunset using a saved location.
+- Use `Asia/Kolkata` by default.
+
+### Responsive and authenticated interface
+
+- Shared Luna styling, header geometry, typography, and navigation.
+- Icon-only navigation and sign-out controls on mobile.
+- Google OpenID Connect login plus a verified-email allowlist.
+- Independent bearer authentication for private UI-to-service REST calls.
+
+## In this wiki
+
+- [Getting Started](https://github.com/pranjallk1995/Luna_Lumia/blob/main/Getting-Started)
+- [Architecture](https://github.com/pranjallk1995/Luna_Lumia/blob/main/Architecture)
+- [MCP tools](https://github.com/pranjallk1995/Luna_Lumia/blob/main/MCP-Tools)
+- [Operations](https://github.com/pranjallk1995/Luna_Lumia/blob/main/Operations)
+- [Development](https://github.com/pranjallk1995/Luna_Lumia/blob/main/Development)
