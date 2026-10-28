@@ -11,7 +11,7 @@
 
 Luna Lumia combines Streamlit, FastMCP, PostgreSQL (in Luna Sentia), and direct local WiZ control. It runs beside [Luna Visia](https://github.com/pranjallk1995/Luna_Visia) and [Luna Vita](https://github.com/pranjallk1995/Luna_Vita) on the shared private Docker network created by [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia) while keeping its services, ports, and database separate.
 
-> **Requires Luna Sentia, running and healthy:** Luna Lumia keeps its data in Luna Sentia's PostgreSQL (`luna-sentia-db`) and joins Sentia's `luna_sentia_network`; it has no database of its own. Start [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia) first and wait until its `postgres` and `ollama` services report healthy, as described under [Start](Getting-Started#start).
+> **Requires Luna Sentia, running and healthy:** Luna Lumia keeps its data in Luna Sentia's PostgreSQL (`luna-sentia-db`) and joins Sentia's `luna_sentia_network`; it has no database of its own. Start [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia) first and wait until its `postgres` and `ollama` services report healthy, as described under [Start](https://github.com/pranjallk1995/Luna_Lumia/wiki/Getting-Started#start).
 
 <p align="center">
   <img src="https://github.com/pranjallk1995/Luna_Lumia/raw/main/docs/images/showcase.png" alt="Luna Lumia dashboard controlled from a chat assistant">
@@ -79,8 +79,8 @@ Built-in solids: Focus, Daylight, Reading, Bedtime, Warm evening, Night light. B
 
 ## In this wiki
 
-- [Getting Started](https://github.com/pranjallk1995/Luna_Lumia/blob/main/Getting-Started)
-- [Architecture](https://github.com/pranjallk1995/Luna_Lumia/blob/main/Architecture)
-- [MCP tools](https://github.com/pranjallk1995/Luna_Lumia/blob/main/MCP-Tools)
-- [Operations](https://github.com/pranjallk1995/Luna_Lumia/blob/main/Operations)
-- [Development](https://github.com/pranjallk1995/Luna_Lumia/blob/main/Development)
+- [Getting Started](https://github.com/pranjallk1995/Luna_Lumia/wiki/Getting-Started)
+- [Architecture](https://github.com/pranjallk1995/Luna_Lumia/wiki/Architecture)
+- [MCP tools](https://github.com/pranjallk1995/Luna_Lumia/wiki/MCP-Tools)
+- [Operations](https://github.com/pranjallk1995/Luna_Lumia/wiki/Operations)
+- [Development](https://github.com/pranjallk1995/Luna_Lumia/wiki/Development)

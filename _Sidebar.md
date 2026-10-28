@@ -1,10 +1,10 @@
-**[Luna Lumia](Home)**
+**[Luna Lumia](https://github.com/pranjallk1995/Luna_Lumia/wiki)**
 
-- [Getting Started](Getting-Started)
-- [Architecture](Architecture)
-- [MCP tools](MCP-Tools)
-- [Operations](Operations)
-- [Development](Development)
+- [Getting Started](https://github.com/pranjallk1995/Luna_Lumia/wiki/Getting-Started)
+- [Architecture](https://github.com/pranjallk1995/Luna_Lumia/wiki/Architecture)
+- [MCP tools](https://github.com/pranjallk1995/Luna_Lumia/wiki/MCP-Tools)
+- [Operations](https://github.com/pranjallk1995/Luna_Lumia/wiki/Operations)
+- [Development](https://github.com/pranjallk1995/Luna_Lumia/wiki/Development)
 
 **Luna apps**
 
