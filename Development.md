@@ -106,7 +106,7 @@ and conversational clients.
 - `mcp/app/services/application.py` - `LumiaService` facade for inventory,
   control, rooms/groups, images, schemes, transitions, and schedules.
 - `mcp/app/services/playback.py` - active sequence tasks, timing, interpolation,
-  looping, and cancellation.
+  looping, and cancellation, plus beat pulses timed by a track's clock.
 - `mcp/app/services/presets.py` - idempotent installation of built-in schemes and
   transitions.
 - `mcp/app/services/music.py` - reading a track's mood from Luna Vibia's tags and

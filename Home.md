@@ -84,6 +84,19 @@ Built-in solids: Focus, Daylight, Reading, Bedtime, Warm evening, Night light. B
   weather takes over again.
 - Vibia's `energy` and tempo are not used: energy measures loudness and reads high
   even for quiet music, and the tempo of slow pieces is often doubled.
+- **Beat pulses** (optional, with the automation): the lights move with the music in
+  real time. Vibia works out each track's beat times and strengths once (from the
+  whole track) and reports when the playing track started; Lumia plays the mood
+  scheme's colors as a pulse on every beat (brightness jumps, then falls away
+  before the next), timed by that clock rather than by listening, so it never
+  drifts. Colors move on every bar of four beats.
+- How hard the lights pulse depends on the mood: energetic and upbeat strongly,
+  cozy and romantic gently, calm and melancholic barely; **sleep and focus never
+  pulse** and keep their smooth schemes. A strength setting (0-2) scales them all.
+- An offset (default 300 ms) delays the pulses to match a Bluetooth speaker's lag;
+  if the lights flash before the beat, raise it. Bulbs usually answer in a few
+  milliseconds but sometimes stall for hundreds, so each bulb is sent its frames
+  on its own: a stalled bulb skips a pulse rather than delaying the others.
 
 ### Schedules and alarms
 

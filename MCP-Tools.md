@@ -79,9 +79,10 @@ mapped to them.
 - `get_music` - what Luna Vibia plays, its mood, the words that decided it, and the scheme for it
 - `list_music_schemes`, `set_music_scheme`, `reset_music_schemes`
 - `apply_music_scheme`, `set_music_automation`
+- `set_music_beats` - pulse on the beats (`enabled`), with `offset_ms` for the speaker's lag and `strength`
 
 A typical flow: play a playlist with Vibia's `play_tracks`, then call
 `set_music_automation` so the lights follow each track (or `apply_music_scheme`
-once). `apply_music_scheme` with `mood` (e.g. `sleep`) lights for a mood even
+once), and `set_music_beats` for pulses on the beats. `apply_music_scheme` with `mood` (e.g. `sleep`) lights for a mood even
 when nothing plays. To give a mood a new look, create a scheme and assign it
 with `set_music_scheme`.
