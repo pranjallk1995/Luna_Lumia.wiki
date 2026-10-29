@@ -62,6 +62,29 @@ Built-in solids: Focus, Daylight, Reading, Bedtime, Warm evening, Night light. B
 - Optional automation applies the matching scheme each time the weather or
   day/night changes. By default it only changes lights that are already on.
 
+### Music
+
+- The lights follow the music [Luna Vibia](https://github.com/pranjallk1995/Luna_Vibia)
+  plays on the host's speakers: each track's mood picks a scheme. Lumia reads the
+  playing track's tags and caption from Vibia over `luna_sentia_network`.
+- Eight moods, checked in this order (tags first, then the caption): sleep,
+  energetic, romantic, upbeat, melancholic, cozy, focus, and calm, which is also
+  the fallback. A night loop tagged "sleep" stays sleep even when a track is also
+  tagged "melancholic" or "focus".
+- 8 built-in `Music · …` schemes. Quiet moods are dim with long, smooth fades
+  (**Sleep**: soft light blues drifting over minutes; **Calm**: teal and lavender;
+  **Melancholic**: deep blues); **Cozy** and **Romantic** are warm amber and rose;
+  **Focus** is a steady 4000 K white; **Upbeat** and **Energetic** are brighter and
+  change faster. Any scheme can replace a built-in; the Library shows a **Music**
+  badge on schemes in use for the music.
+- Optional automation applies the mood's scheme each time the mood changes (a
+  playlist of sleep tracks keeps one scheme playing). By default it only changes
+  lights that are already on. While it lights the room for music, weather
+  automation waits; when the music stops the lights stay as they are and the
+  weather takes over again.
+- Vibia's `energy` and tempo are not used: energy measures loudness and reads high
+  even for quiet music, and the tempo of slow pieces is often doubled.
+
 ### Schedules and alarms
 
 - Create recurring on, off, or scheme actions.

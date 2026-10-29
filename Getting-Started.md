@@ -31,6 +31,11 @@ cp .env.example .env
 openssl rand -hex 32
 ```
 
+For [music schemes](https://github.com/pranjallk1995/Luna_Lumia/wiki#music), set `LUNAVIBIA_API_TOKEN` to the same value as in
+`Luna_Vibia/.env`; `LUNAVIBIA_API_URL` defaults to Vibia's address on the shared
+network (`http://luna-vibia-mcp:8000`). Left blank, music is off and `get_music`
+says why.
+
 Separate multiple emails with commas. `MCP_PUBLIC_URL` is optional and defaults to `http://localhost:18002`; set it to your public HTTPS origin when the server is exposed (plain HTTP is accepted only for localhost).
 
 ### Sign-in

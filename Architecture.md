@@ -11,7 +11,8 @@ Visia image URLs that other apps use: food images for Vita, room images for
 Lumia, and cover art for Vibia. Grey dashed lines are planned: links into Fiora
 (tax details from Lexia, transaction image and icon URLs from Visia). Luna Unia
 is the one home for all of them, on port 42069: it checks which Luna stacks are
-running and opens each one with the shared sign-in.
+running and opens each one with the shared sign-in. The purple line is the mood of
+the track Vibia plays, which Lumia's music schemes follow.
 
 | Component | Technology | Purpose |
 | --- | --- | --- |
@@ -78,6 +79,12 @@ day's periods in JSON. `weather_schemes` maps each condition and day/night slot
 to a scheme; a slot whose scheme is deleted falls back to its built-in.
 `weather_automation` is a singleton holding whether automation is on, its
 target, and the last weather it applied.
+
+### `music_schemes` and `music_automation`
+
+`music_schemes` maps each music mood to a scheme; a mood whose scheme is deleted
+falls back to its built-in. `music_automation` is a singleton like
+`weather_automation`; its last applied mood is cleared when the music stops.
 
 The idempotent schema in `mcp/app/data/database.py` applies additive upgrades at
 startup.

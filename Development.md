@@ -109,11 +109,15 @@ and conversational clients.
   looping, and cancellation.
 - `mcp/app/services/presets.py` - idempotent installation of built-in schemes and
   transitions.
+- `mcp/app/services/music.py` - reading a track's mood from Luna Vibia's tags and
+  caption, the mood-to-scheme slots, and the music automation.
 - `mcp/app/services/sun.py` and `workers.py` - sunrise/sunset calculation and the
-  recurring schedule-execution background loop.
+  background loops that run schedules and follow the weather and the music.
 - `mcp/app/data/database.py` and `repositories.py` - connection-pool ownership,
   additive schema initialization, transactions, and PostgreSQL queries.
 - `mcp/app/integrations/devices.py` - WiZ discovery, MAC lookup, live status, and
   device commands, isolated from database and transport code.
 - `mcp/app/integrations/room_images.py` - name-based image selection and visual
   scheme matching for room and light backgrounds.
+- `mcp/app/integrations/vibia.py` - Luna Vibia's playback status, read over the
+  shared network.
