@@ -9,13 +9,13 @@
 
 > **Work in progress:** Luna Lumia is a local-first and desktop-first smart-light controller under active development.
 
-Luna Lumia combines Streamlit, FastMCP, PostgreSQL (in Luna Sentia), and direct local WiZ control. It runs beside [Luna Visia](https://github.com/pranjallk1995/Luna_Visia) and [Luna Vita](https://github.com/pranjallk1995/Luna_Vita) on the shared private Docker network created by [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia) while keeping its services, ports, and database separate.
+Luna Lumia combines React, FastMCP, PostgreSQL (in Luna Sentia), and direct local WiZ control. It runs beside [Luna Visia](https://github.com/pranjallk1995/Luna_Visia) and [Luna Vita](https://github.com/pranjallk1995/Luna_Vita) on the shared private Docker network created by [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia) while keeping its services, ports, and database separate.
 
 > **Requires Luna Sentia, running and healthy:** Luna Lumia keeps its data in Luna Sentia's PostgreSQL (`luna-sentia-db`) and joins Sentia's `luna_sentia_network`; it has no database of its own. Start [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia) first and wait until its `postgres` and `ollama` services report healthy, as described under [Start](https://github.com/pranjallk1995/Luna_Lumia/wiki/Getting-Started#start).
 
 <p align="center">
   <img src="https://github.com/pranjallk1995/Luna_Lumia/raw/main/docs/images/showcase.png" alt="Luna Lumia dashboard controlled from a chat assistant">
-  <img src="https://github.com/pranjallk1995/Luna_Lumia/raw/main/docs/images/showcase-schemes.png" alt="Luna Lumia scheme library with built-in lighting schemes">
+  <img src="https://github.com/pranjallk1995/Luna_Lumia/raw/main/docs/images/showcase-rooms.png" alt="Luna Lumia rooms with their lights playing the Candle light scheme">
 </p>
 
 Lumia discovers compatible bulbs, stores their IP and normalized MAC addresses, and controls power, brightness, RGB color, and white temperature. Rooms, groups, schemes, transitions, schedules, and alarms persist in PostgreSQL and are available to MCP clients. The initial `Living room light` is seeded at `192.168.1.8`.
@@ -30,6 +30,9 @@ Lumia discovers compatible bulbs, stores their IP and normalized MAC addresses, 
 - Control one light, a room/group, or all lights.
 - Set power, brightness, RGB color, or white temperature from 2200-6500 K.
 - Apply UI changes immediately. Lumia does not continuously poll bulbs in the background.
+- Drive PC RGB devices through [OpenRGB](https://openrgb.org) (such as motherboards) or
+  Corsair iCUE (keyboards and mice): each device becomes a light that shows one color, so
+  schemes, schedules, weather and music work on it too.
 
 ### Rooms, groups, and images
 
@@ -100,7 +103,8 @@ Built-in solids: Focus, Daylight, Reading, Bedtime, Warm evening, Night light. B
 
 ### Schedules and alarms
 
-- Create recurring on, off, or scheme actions.
+- Create recurring or one-time on, off, or scheme actions; a one-time schedule
+  runs on its date and then switches itself off.
 - Target all lights, one light, or a room/group.
 - Select weekdays and pause schedules without deleting them.
 - Run at fixed times or relative to sunrise or sunset using a saved location.
@@ -120,3 +124,4 @@ Built-in solids: Focus, Daylight, Reading, Bedtime, Warm evening, Night light. B
 - [MCP tools](https://github.com/pranjallk1995/Luna_Lumia/wiki/MCP-Tools)
 - [Operations](https://github.com/pranjallk1995/Luna_Lumia/wiki/Operations)
 - [Development](https://github.com/pranjallk1995/Luna_Lumia/wiki/Development)
+- [PC RGB Lights](https://github.com/pranjallk1995/Luna_Lumia/wiki/PC-RGB-Lights)

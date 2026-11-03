@@ -4,6 +4,7 @@
 - [Architecture](https://github.com/pranjallk1995/Luna_Lumia/wiki/Architecture)
 - [MCP tools](https://github.com/pranjallk1995/Luna_Lumia/wiki/MCP-Tools)
 - [Operations](https://github.com/pranjallk1995/Luna_Lumia/wiki/Operations)
+- [PC RGB Lights](https://github.com/pranjallk1995/Luna_Lumia/wiki/PC-RGB-Lights)
 - [Development](https://github.com/pranjallk1995/Luna_Lumia/wiki/Development)
 
 **Luna apps**

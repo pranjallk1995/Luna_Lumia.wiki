@@ -4,7 +4,7 @@
 
 ![Luna ecosystem architecture](https://github.com/pranjallk1995/Luna_Lumia/raw/main/docs/images/luna-ecosystem.svg)
 
-Every Luna app is a Streamlit UI plus a FastMCP service on Luna Sentia's
+Every Luna app is a React UI plus a FastMCP service on Luna Sentia's
 `luna_sentia_network`: its data lives in Sentia's PostgreSQL, people sign in
 through Sentia's `auth`, and model calls go to Sentia's Ollama. Orange lines are
 Visia image URLs that other apps use: food images for Vita, room images for
@@ -16,7 +16,7 @@ beats of the track Vibia plays, which Lumia's lights follow.
 
 | Component | Technology | Purpose |
 | --- | --- | --- |
-| UI | Streamlit | Lights, rooms, groups, schemes, schedules, and responsive controls |
+| UI | React + TypeScript (Vite), served by a Starlette gateway | Lights, rooms, groups, schemes, schedules, and responsive controls |
 | HTTP and MCP | FastMCP custom routes + tools | UI endpoints and conversational operations |
 | Devices | Python + `pywizlight` | LAN discovery and direct WiZ control |
 | Playback and workers | Python services | Sequence interpolation and recurring schedules |
@@ -26,7 +26,7 @@ beats of the track Vibia plays, which Lumia's lights follow.
 Unique aliases: `luna-lumia-mcp` and `luna-lumia-ui`.
 
 ```text
-Streamlit UI or MCP client
+React UI (through its gateway) or MCP client
         -> Luna Lumia MCP/API
         -> application services + PostgreSQL
         -> WiZ bulbs on the local network
@@ -39,7 +39,8 @@ Transport handlers call the `LumiaService` facade instead of SQL or device adapt
 ### `lights`
 
 One row per discovered or manually added light. It stores the editable name,
-unique IP address, optional unique MAC address, protocol, last known power,
+IP address, optional unique MAC address, protocol (`wiz`, `openrgb` or `icue`), PC
+device name (PC devices share their PC's IP, so IP plus device is unique), last known power,
 brightness, RGB color, color temperature, reachability, last-seen time, creation
 time, and optional background-image URL. Status refreshes update the cached
 device state; the database remains the inventory source of truth.
@@ -68,7 +69,7 @@ Preset flags distinguish built-in definitions from user-created ones.
 ### `schedules` and `location`
 
 `schedules` stores recurring schedules and alarms: target type and ID, action,
-optional scheme, selected weekdays, enabled state, last-run date, and either a
+optional scheme, selected weekdays or a one-time `run_date`, enabled state, last-run date, and either a
 fixed time or sunrise/sunset mode with an offset. `location` is a singleton row
 containing the name and coordinates required for solar calculations.
 

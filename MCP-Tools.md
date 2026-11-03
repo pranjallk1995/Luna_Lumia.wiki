@@ -1,6 +1,6 @@
 ## MCP tools
 
-The MCP surface exposes the same application services used by the Streamlit UI.
+The MCP surface exposes the same application services used by the React UI.
 Tools validate names, identifiers, colors, brightness, schedules, and membership
 rules before changing PostgreSQL or contacting a light. Device-control tools
 return the resulting state where possible, while management tools return the
@@ -18,6 +18,12 @@ missing MAC values. Refresh reads live reachability and power state. The setters
 control power,
 brightness, RGB color, or color temperature for one light, every light, or a
 saved group.
+
+- `discover_pc_lights`
+- `discover_pc_rgb_devices`, `add_pc_rgb_device`
+- `discover_icue_devices`, `add_icue_device`
+
+These add a PC's RGB devices as lights. See [PC RGB lights](https://github.com/pranjallk1995/Luna_Lumia/wiki/PC-RGB-Lights#pc-rgb-lights) for the setup.
 
 ### Rooms, groups, and images
 
@@ -54,7 +60,8 @@ deleting the saved definition.
 - `get_location`, `set_location`
 - `list_schedules`, `create_schedule`, `update_schedule`, `delete_schedule`
 
-Weekdays use `0=Monday` through `6=Sunday`. Solar schedules require a saved
+Weekdays use `0=Monday` through `6=Sunday`; pass `run_date` (`YYYY-MM-DD`)
+instead to run once on that day. Solar schedules require a saved
 location. Schedules can target a light or collection and perform power or scheme
 actions at a fixed time, sunrise, or sunset, including an optional solar offset.
 The background worker prevents the same schedule from running twice on one date.

@@ -28,19 +28,15 @@ The backend follows the same layered layout across all three Luna apps:
 |-- ui/
     |-- Dockerfile
     |-- requirements.txt
-    |-- .streamlit/
     |-- assets/
-    |-- app.py
-    |-- auth.py
     |-- config.py
-    |-- styles.py
-    |-- services/
-    |-- domain/
-    |-- views/
+    |-- gateway.py
+    |-- sso.py
     |-- tests/
+    |-- web/
 ```
 
-`views/` uses `services/` and `domain/`; `domain/` imports neither Streamlit nor the API client.
+The browser app in `web/` talks only to `gateway.py`, which forwards an allowlist of backend routes.
 
 ## Development workflow
 
@@ -48,7 +44,7 @@ The backend follows the same layered layout across all three Luna apps:
 docker compose up --build --watch
 ```
 
-UI changes synchronize into `/workspace/ui`. MCP changes synchronize into `/workspace/mcp/app` and restart MCP. Dependency or Dockerfile changes rebuild the affected service. Named volumes are never watched. Compose Watch must remain running.
+Gateway changes synchronize into `/workspace/ui` and restart it; changes under `ui/web/src` rebuild the UI image (for hot reload, run `npm run dev` in `ui/web`). MCP changes synchronize into `/workspace/mcp/app` and restart MCP. Dependency or Dockerfile changes rebuild the affected service. Named volumes are never watched. Compose Watch must remain running.
 
 Run tests:
 
@@ -59,31 +55,30 @@ docker compose exec ui python -m unittest discover -s tests
 
 ### UI modules
 
-The UI is intentionally thin: views render Streamlit components, the API client
-performs authenticated requests, and the domain layer converts API payloads into
-display-ready state. Device control and persistence remain in MCP, so rerunning
-Streamlit does not duplicate backend logic.
+The UI is a React and TypeScript app built with Vite. Device control and persistence
+remain in MCP, so the browser app holds no backend logic.
 
-- `ui/app.py` - composition root for sign-in, shared header, navigation, manual
-  status refresh, and tab dispatch.
+- `ui/gateway.py` - serves the built app, reports the session and settings at
+  `/auth/session`, checks the shared session and allowlist on every data request, and
+  forwards an allowlist of backend routes with the private API token.
 - `ui/sso.py` and `ui/config.py` - single sign-on through Luna Sentia with the
-  allowlist check, and validated UI configuration loaded from environment variables.
-- `ui/views/lights_tab.py` - network discovery, inventory counters, inline name
-  editing, room labels, live power controls, brightness, colors, and deletion.
-- `ui/views/rooms_tab.py` - room creation and editing, exclusive membership,
+  allowlist check, and validated gateway settings, including the ones the browser
+  app reads from `/auth/session`.
+- `ui/web/src/App.tsx` - sign-in pages, shared header, navigation, and manual status refresh.
+- `ui/web/src/api.ts` - the backend routes and hooks; light changes apply on screen
+  first and roll back if the backend or a bulb refuses them.
+- `ui/web/src/dashboard.ts` - pure lookups and wording: targets, membership rules,
+  scheme details, and schedule times, covered by `npm test`.
+- `ui/web/src/components/LightsTab.tsx` - network discovery, inventory counters, inline
+  name editing, room labels, live power controls, brightness, colors, and deletion.
+- `ui/web/src/components/RoomsTab.tsx` - room creation and editing, exclusive membership,
   room-level power, member status bubbles, and background images.
-- `ui/views/schemes_tab.py` - solid and sequence scheme editors, reusable
+- `ui/web/src/components/SchemesTab.tsx` - solid and sequence scheme editors, reusable
   transitions, previews, and apply/stop actions.
-- `ui/views/schedules_tab.py` - saved location, fixed and solar schedules,
+- `ui/web/src/components/SchedulesTab.tsx` - saved location, fixed and solar schedules,
   alarms, weekday selection, enablement, and deletion.
-- `ui/views/shared.py` - reusable rendering helpers and mutation wrappers shared
-  by multiple tabs.
-- `ui/services/api.py` - typed authenticated HTTP client and backend error
-  translation; it is the UI's only route to Lumia data and device actions.
-- `ui/domain/dashboard.py` - Streamlit-free normalization, sorting, counters,
-  status labels, and other dashboard presentation rules.
-- `ui/styles.py` - Luna design tokens, component selectors, responsive layout,
-  mobile icon-only navigation, and card/image styling.
+- `ui/web/src/styles.css` - Luna design tokens, responsive layout, mobile icon-only
+  navigation, and card and image styling.
 
 ### MCP modules
 
@@ -98,7 +93,7 @@ and conversational clients.
 - `mcp/app/core/config.py`, `models.py`, and `errors.py` - validated settings,
   shared domain/request models, and transport-independent application errors.
 - `mcp/app/transport/http_routes.py` - authenticated REST endpoints used by the
-  Streamlit client, including health and public branding routes.
+  browser app's gateway, including health and public branding routes.
 - `mcp/app/transport/mcp_tools.py` - conversational tool schemas and handlers
   that translate tool arguments into calls on the application facade.
 - `mcp/app/transport/auth.py` and `branding.py` - bearer-token enforcement plus
