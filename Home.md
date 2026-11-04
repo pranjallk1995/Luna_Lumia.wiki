@@ -114,7 +114,7 @@ Built-in solids: Focus, Daylight, Reading, Bedtime, Warm evening, Night light. B
 
 - Shared Luna styling, header geometry, typography, and navigation.
 - Icon-only navigation and sign-out controls on mobile.
-- Google OpenID Connect login plus a verified-email allowlist.
+- Google sign-in through Luna Sentia, with separate data for each person.
 - Independent bearer authentication for private UI-to-service REST calls.
 
 ## In this wiki

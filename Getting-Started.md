@@ -36,7 +36,7 @@ For [music schemes](https://github.com/pranjallk1995/Luna_Lumia/wiki#music), set
 network (`http://luna-vibia-mcp:8000`). Left blank, music is off and `get_music`
 says why.
 
-Separate multiple emails with commas. `MCP_PUBLIC_URL` is optional and defaults to `http://localhost:18002`; set it to your public HTTPS origin when the server is exposed (plain HTTP is accepted only for localhost).
+`*` allows everyone with a Luna account; otherwise separate accounts with commas. `MCP_PUBLIC_URL` is optional and defaults to `http://localhost:18002`; set it to your public HTTPS origin when the server is exposed (plain HTTP is accepted only for localhost).
 
 ### Sign-in
 
@@ -48,8 +48,8 @@ Lumia needs no Google client of its own. Set in `.env`:
   Sentia's `.env`), for example `https://auth.lunaapps.fyi`.
 - `LUNA_SSO_INTERNAL_URL`: `http://luna-sentia-auth:8000`, where Lumia checks
   sessions over `luna_sentia_network`.
-- `LUNALUMIA_ALLOWED_EMAILS`: the accounts allowed into Lumia, checked
-  after Sentia confirms who is signed in.
+- `LUNALUMIA_ALLOWED_EMAILS`: who may use Lumia among the people with a Luna account: `*`
+  for everyone, or a comma-separated list. Checked after Sentia confirms who is signed in.
 
 Sentia's auth service must be healthy before Lumia can sign anyone in; see
 [Single sign-on](https://github.com/pranjallk1995/Luna_Sentia#single-sign-on) for its setup.
@@ -64,7 +64,7 @@ Open:
 
 - UI: <http://127.0.0.1:18503>
 - Health: <http://127.0.0.1:18002/health>
-- MCP: <http://127.0.0.1:18002/mcp>
+- MCP: <http://127.0.0.1:18002/mcp> (clients sign in; see Connecting an MCP client)
 - Favicon: <http://127.0.0.1:18002/favicon.ico>
 - Icons: `/icons/icon-{48,96,192,512}.png`
 
@@ -76,13 +76,13 @@ Open:
 | Database host | `luna-sentia-db` |
 | Timezone | `Asia/Kolkata` |
 
-The API token and email allowlist have no defaults. Keep localhost port `18002` private, and do not expose MCP without an authenticated gateway or authorization server.
+The API token and email allowlist have no defaults. MCP clients must sign in through Luna Sentia.
 
 ## Codex MCP configuration (optional)
 
 ```toml
 [mcp_servers.lunalumia]
-url = "http://127.0.0.1:18002/mcp"
+url = "https://lumia-mcp.example.com/mcp"
 enabled = true
 required = false
 startup_timeout_sec = 20
