@@ -26,8 +26,10 @@ saved group.
 - `discover_pc_lights`
 - `discover_pc_rgb_devices`, `add_pc_rgb_device`
 - `discover_icue_devices`, `add_icue_device`
+- `find_moved_pc_lights`, `move_pc_lights`
 
 These add a PC's RGB devices as lights. See [PC RGB lights](https://github.com/pranjallk1995/Luna_Lumia/wiki/PC-RGB-Lights#pc-rgb-lights) for the setup.
+The last two follow a PC whose IP changed. See [When the PC's IP changes](https://github.com/pranjallk1995/Luna_Lumia/wiki/PC-RGB-Lights#when-the-pcs-ip-changes).
 
 ### Rooms, groups, and images
 
@@ -35,7 +37,7 @@ These add a PC's RGB devices as lights. See [PC RGB lights](https://github.com/p
 - `list_groups`, `get_group`, `create_group`, `rename_group`, `delete_group`
 - `add_lights_to_room`, `remove_light_from_room`
 - `add_lights_to_group`, `remove_light_from_group`
-- `list_room_images`, `update_room_image`
+- `list_room_images`, `update_room_image` (a Luna Visia picture set on a room type, room, or light is tagged `luna lumia` in Visia when `LUNAVISIA_COMPANION_TOKEN` matches Visia's; the result's `visia_tag` says how it went)
 - `set_light_background_image`, `clear_light_background_image`, `set_room_background_image`
 
 Rooms enforce exclusive membership; reusable groups allow overlaps. Room and

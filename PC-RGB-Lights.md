@@ -107,6 +107,19 @@ call `discover_pc_lights`, then `add_pc_rgb_device` or `add_icue_device`, passin
 warns about devices that two programs would both drive, and devices with no LEDs. The UI
 checks the default ports only; `discover_pc_lights` takes `openrgb_port` and `icue_port`.
 
+### When the PC's IP changes
+
+PC lights have no MAC address, so Lumia recognises a PC by the devices it offers. When a
+refresh finds a PC light silent, Lumia probes the PC lights' /24 subnets on their saved
+ports. It asks every host that answers for its devices, and moves each light to the one PC
+that offers its exact device name. `find_moved_pc_lights` runs the same scan on demand, and
+takes a `subnet` such as `192.168.1` to look elsewhere. It reports lights that `moved`,
+stayed `unchanged`, matched several PCs (`ambiguous`), or were `not_found` because
+OpenRGB or the bridge is not running. `move_pc_lights` moves every light from a known old
+IP to a new one. A DHCP reservation on the router keeps the PC's IP from changing at all.
+If `.env` gives iCUE bridge tokens per host in `LUNALUMIA_ICUE_TOKENS`, update that PC's
+entry to its new IP too.
+
 ### Troubleshooting
 
 | Symptom | Likely cause |
