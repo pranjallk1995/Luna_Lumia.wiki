@@ -19,7 +19,13 @@ To start Sentia and every Luna app together, with or without Compose Watch, use
 `../luna.sh start [--watch]`; see the
 [Sentia README](https://github.com/pranjallk1995/Luna_Sentia#start-everything).
 
-Copy the example environment file and fill in the placeholders:
+> **On one machine, no `.env` is needed.** Every password and token has a localhost default
+> (`lunalumia-dev`, `lunalumia-dev-token-for-localhost-only`), and with no allowlist only Sentia's
+> owner may sign in. Clone this repository beside `Luna_Sentia` and run `./Luna_Sentia/luna.sh start`.
+> Set your own values, as below, before reaching Lumia through a tunnel: `luna.sh` refuses a
+> public address that still uses a default.
+
+For a tunnel, copy the example environment file and fill in the placeholders:
 
 ```sh
 cp .env.example .env
@@ -62,7 +68,7 @@ docker compose up --build
 
 Open:
 
-- UI: <http://127.0.0.1:18503>
+- UI: <http://127.0.0.1:18502>
 - Health: <http://127.0.0.1:18002/health>
 - MCP: <http://127.0.0.1:18002/mcp> (clients sign in; see Connecting an MCP client)
 - Favicon: <http://127.0.0.1:18002/favicon.ico>
@@ -76,7 +82,7 @@ Open:
 | Database host | `luna-sentia-db` |
 | Timezone | `Asia/Kolkata` |
 
-The API token and email allowlist have no defaults. MCP clients must sign in through Luna Sentia.
+The API token and email allowlist default to localhost-only values (a dev token, and Sentia's owner alone); set your own before going public. MCP clients must sign in through Luna Sentia.
 
 ## Codex MCP configuration (optional)
 
