@@ -5,8 +5,9 @@ becomes one Lumia light that shows one color at a time, so schemes, schedules, w
 and music work on it. Per-key effects are not supported. White temperatures are shown as
 their RGB equivalent, and brightness scales the color.
 
-Lumia never scans for PCs: you give it each PC's IP address. Reserve that address on your
-router, because Lumia cannot follow a PC to a new one the way it follows a bulb.
+You add each PC by its IP address. Reserve that address on your router if you can. If the
+PC still gets a new one, Lumia finds it by the devices it offers (see
+[When the PC's IP changes](#when-the-pcs-ip-changes)).
 
 | Stack | Drives | How Lumia reaches it | Port |
 | --- | --- | --- | --- |
@@ -44,31 +45,52 @@ The read-back can look right while the LEDs do not, so check the hardware itself
 
 ### Set up OpenRGB
 
-1. Turn on *Settings → General → Start at login*, *Start minimized* and *Start server*, or
-   add `--server` to its shortcut. Opening OpenRGB by hand without `--server` leaves the
-   server off.
-2. Set *Settings → Server → Default Host* to `0.0.0.0`.
-3. Allow port 6742 through the PC's firewall, only from the machine that runs Lumia.
+1. Set *Settings → Server → Default Host* to `0.0.0.0`.
+2. Run the iCUE bridge's installer below, even without Corsair devices. Its keeper starts
+   OpenRGB with its server and opens port 6742 in the firewall, to your local network only:
    OpenRGB's server has no password, so anyone who can reach it can change the lights.
+
+Without the keeper, turn on *Settings → General → Start at login*, *Start minimized* and
+*Start server*, and allow port 6742 through the firewall yourself. Opening OpenRGB by hand
+without `--server` leaves the server off.
 
 Avoid OpenRGB's *Rescan Devices* while using Lumia: it turns its devices off until Lumia's
 next command.
 
 ### Set up iCUE
 
-Copy the `bridge` folder to the PC and run this from an admin PowerShell in it. Admin
-rights are only needed for the firewall rule; without them, the script prints the command
-for you to run later.
+Run this from an admin PowerShell on the PC. It downloads the three files the installer
+needs from this repository's `bridge` folder, without git, and runs it. Admin rights are
+only needed for the firewall rules; without them, the script prints the commands for you
+to run later.
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -AllowFrom 192.168.1.50
+$dir = "$HOME\Downloads\lumia-bridge"
+New-Item -ItemType Directory -Force $dir | Out-Null
+$base = "https://raw.githubusercontent.com/pranjallk1995/Luna_Lumia/main/bridge"
+foreach ($f in "install.ps1", "icue_bridge.py", "lumia_keeper.ps1") {
+    Invoke-WebRequest "$base/$f" -OutFile "$dir\$f" -UseBasicParsing
+}
+cd $dir
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
+With git, `git clone --depth 1 https://github.com/pranjallk1995/Luna_Lumia.git` and run
+`.\install.ps1` the same way from `Luna_Lumia\bridge`. The installer copies what it needs
+into its own folder, so the download can be deleted afterwards. To update the bridge or the
+keeper, run the same again: it keeps the bridge's token.
+
 `-AllowFrom` is the address Lumia connects from, and it may be a list. It defaults to the
-PC's local subnets. When Lumia runs in Docker on this same PC under WSL, use
+PC's local subnets, which keeps working when the router gives the machine running Lumia a
+new address; a single address stops working then, with the PC's firewall silently dropping
+Lumia's connections. When Lumia runs in Docker on this same PC under WSL, use
 `-AllowFrom <this PC's LAN IP>,172.16.0.0/12`. The installer needs no Python: it keeps its
-own copy in `%LOCALAPPDATA%\LunaLumia\icue-bridge`, verifies its downloads, starts the bridge,
-and adds it to Windows startup. It needs the
+own copy in `%LOCALAPPDATA%\LunaLumia\icue-bridge`, verifies its downloads, and adds a
+keeper (`lumia_keeper.ps1`) to Windows startup. The keeper checks every 30 seconds that the
+bridge and OpenRGB's server are listening and starts whichever is not, restarting an OpenRGB
+opened without its server, so neither needs a reboot after it stops. It logs to
+`lumia_keeper.log` beside the bridge. Running iCUE is not enough on its own: Lumia talks to
+the bridge, which talks to iCUE. It needs the
 [Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe), which iCUE
 normally brings along.
 
@@ -77,9 +99,11 @@ normally brings along.
 | `-Port` | `6743` | The port to listen on. For another port, add the device with the MCP tools |
 | `-DeviceTypes` | `keyboard,mouse` | What the bridge controls. Also: `mousemat`, `headset`, `headset_stand`, `fan_led_controller`, `led_controller`, `memory_module`, `cooler`, `motherboard`, `graphics_card`, `touchbar`, `game_controller` |
 | `-AllowFrom` | `LocalSubnet` | Who the firewall lets in |
+| `-OpenRGBPath` | found by itself | OpenRGB.exe, for the keeper to start; `-NoOpenRGB` leaves OpenRGB alone |
+| `-OpenRGBPort` | `6742` | OpenRGB's server port, for the keeper's check and the firewall |
 | `-InstallDir` | see above | Where to install |
 | `-NoFirewall`, `-NoStartup`, `-NoStart` | off | Skip that step |
-| `-Uninstall` | off | Remove the bridge, its startup entry and, with admin rights, its firewall rule |
+| `-Uninstall` | off | Remove the bridge, the keeper's startup entry and, with admin rights, both firewall rules |
 
 These settings land in `icue_bridge.json` beside the bridge. You can edit that file and
 restart the bridge instead of reinstalling.
@@ -112,11 +136,13 @@ checks the default ports only; `discover_pc_lights` takes `openrgb_port` and `ic
 PC lights have no MAC address, so Lumia recognises a PC by the devices it offers. When a
 refresh finds a PC light silent, Lumia probes the PC lights' /24 subnets on their saved
 ports. It asks every host that answers for its devices, and moves each light to the one PC
-that offers its exact device name. `find_moved_pc_lights` runs the same scan on demand, and
+that offers its exact device name. **Find moved lights** on the Lights tab and
+`find_moved_pc_lights` run the same scan on demand, and
 takes a `subnet` such as `192.168.1` to look elsewhere. It reports lights that `moved`,
 stayed `unchanged`, matched several PCs (`ambiguous`), or were `not_found` because
 OpenRGB or the bridge is not running. `move_pc_lights` moves every light from a known old
-IP to a new one. A DHCP reservation on the router keeps the PC's IP from changing at all.
+IP to a new one. A scan that leaves a PC silent is not repeated on refresh for five minutes,
+since the PC is probably off; `find_moved_pc_lights` always runs. A DHCP reservation on the router keeps the PC's IP from changing at all.
 If `.env` gives iCUE bridge tokens per host in `LUNALUMIA_ICUE_TOKENS`, update that PC's
 entry to its new IP too.
 
@@ -138,3 +164,4 @@ entry to its new IP too.
 
 The bridge logs to `icue_bridge.log` beside it. Run its tests on any machine, with no iCUE
 needed: `cd bridge && python3 -m unittest test_icue_bridge`.
+

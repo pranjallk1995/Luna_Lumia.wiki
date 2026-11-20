@@ -3,7 +3,7 @@
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Luna Sentia required](https://img.shields.io/badge/Luna_Sentia-required-6C5CE7?logo=docker&logoColor=white)
 ![PostgreSQL in Luna Sentia](https://img.shields.io/badge/PostgreSQL-in_Luna_Sentia-4169E1?logo=postgresql&logoColor=white)
-![Status: v1.2](https://img.shields.io/badge/Status-v1.2-2EA043)
+![Status: v1.3](https://img.shields.io/badge/Status-v1.3-2EA043)
 
 ## Control, Automate, and Manage your Smart Lights using LLMs
 
@@ -26,6 +26,7 @@ Lumia discovers compatible bulbs, stores their IP and normalized MAC addresses, 
 
 - Discover WiZ bulbs without adding them automatically.
 - Persist IP and normalized MAC addresses so known bulbs can be reconciled after DHCP changes.
+- After a router restart, **Find moved lights** on the Lights tab follows every bulb (by MAC) and PC (by its devices) to its new address, and says which lights did not answer.
 - Rename, delete, and refresh lights on demand.
 - Control one light, a room/group, or all lights.
 - Set power, brightness, RGB color, or white temperature from 2200-6500 K.
