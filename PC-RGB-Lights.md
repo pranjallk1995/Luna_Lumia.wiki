@@ -146,6 +146,14 @@ since the PC is probably off; `find_moved_pc_lights` always runs. A DHCP reserva
 If `.env` gives iCUE bridge tokens per host in `LUNALUMIA_ICUE_TOKENS`, update that PC's
 entry to its new IP too.
 
+### See them in `docker ps`
+
+Set `LUNALUMIA_ICUE_WATCH` and `LUNALUMIA_OPENRGB_WATCH` in Lumia's `.env` to the PC's address and ports
+(`192.168.1.15:6743`, `192.168.1.15:6742`). `luna.sh start` then starts `luna_lumia-corsair-1` and
+`luna_lumia-pc-rgb-1`, containers that only check every 30 seconds that each port answers: healthy, or
+unhealthy when the PC is off or the keeper has not restarted the bridge or OpenRGB yet. They are not waited
+for, so a PC that is off never holds Lumia up. Blank addresses: they exit at once.
+
 ### Troubleshooting
 
 | Symptom | Likely cause |
