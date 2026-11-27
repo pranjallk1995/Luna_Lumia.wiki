@@ -35,6 +35,18 @@ Lumia discovers compatible bulbs, stores their IP and normalized MAC addresses, 
   Corsair iCUE (keyboards and mice): each device becomes a light that shows one color, so
   schemes, schedules, weather and music work on it too.
 
+### PC: keyboards key by key, case parts LED by LED
+
+The **PC** tab customises PC lights apart from the room lights:
+
+- **Keyboard:** drawn from its keys' real places, as iCUE reports them. Pick a brush color and press and drag across keys to paint them; the group buttons (WASD, Arrows, Numpad, F-keys, ...) paint many at once, **Rainbow** spreads one across the board, and **Background** colors every key left unpainted.
+- **Case parts and the mouse:** each a row of its LEDs, painted the same way.
+- **Live** shows each stroke on the device a moment later. **Save as scheme** keeps the pattern as a per-key scheme to play again from this tab, Schemes, a room, or a schedule; **edit** opens a saved one.
+
+A light can be **part of an OpenRGB device**: one zone (a motherboard's ARGB header) or a range of its LEDs, such as one banner in a chain of case parts. Parts of one device keep each other's colors, so the banners and the fans on one header can each play their own scheme. When several fans hang off one hub, the hub copies one signal to all of them: they share LED numbers, so they take colors together, and only LEDs that some parts have and others lack (a longer fan's last LEDs) can tell them apart.
+
+An assistant can do the same and more: `list_light_leds` gives every key's or LED's name and place, `set_light_leds` colors them now, and `create_key_scheme` saves still or animated per-key schemes (a wave, a ripple from a key), which fade key by key. Keyboards need the iCUE bridge from this release on the PC (`bridge/install.ps1`).
+
 ### Rooms, groups, and images
 
 - Put each light in at most one room and in multiple reusable groups.

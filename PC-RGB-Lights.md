@@ -127,7 +127,8 @@ it, stop the running one first; if it was started from an admin window, stop it 
 
 In the UI, open **Lights → Add lights → Add a PC's RGB devices** and enter the PC's IP. Or
 call `discover_pc_lights`, then `add_pc_rgb_device` or `add_icue_device`, passing the
-`port` it reports. Discovery says which stacks answered and why the others did not. It
+`port` it reports. Discovery lists each OpenRGB device's zones (ARGB headers) with their LED
+counts; `add_pc_rgb_device` takes a `zone` and an `leds` range to add one part as its own light. Discovery says which stacks answered and why the others did not. It
 warns about devices that two programs would both drive, and devices with no LEDs. The UI
 checks the default ports only; `discover_pc_lights` takes `openrgb_port` and `icue_port`.
 

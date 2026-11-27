@@ -24,7 +24,7 @@ brightness, RGB color, or color temperature for one light, every light, or a
 saved group.
 
 - `discover_pc_lights`
-- `discover_pc_rgb_devices`, `add_pc_rgb_device`
+- `discover_pc_rgb_devices`, `add_pc_rgb_device` (a whole device, or one zone or LED range of it)
 - `discover_icue_devices`, `add_icue_device`
 - `find_moved_pc_lights`, `move_pc_lights`
 
@@ -50,6 +50,8 @@ already in use.
 - `list_schemes`
 - `create_solid_scheme`, `update_solid_scheme`
 - `create_sequence_scheme`, `update_sequence_scheme`
+- `create_key_scheme`, `update_key_scheme`: per-key and per-LED schemes, still or animated
+- `list_light_leds`, `set_light_leds`: a PC light's keys or LEDs by name and place, and coloring them now
 - `create_transition`, `update_transition`
 - `apply_scheme`, `stop_scheme`
 - `activate_scene`, `stop_scene`

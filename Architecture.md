@@ -63,7 +63,8 @@ Transport handlers call the `LumiaService` facade instead of SQL or device adapt
 
 One row per discovered or manually added light. It stores the editable name,
 IP address, optional unique MAC address, protocol (`wiz`, `openrgb` or `icue`), PC
-device name (PC devices share their PC's IP, so IP plus device is unique), last known power,
+device name (PC devices share their PC's IP), and for a part of an OpenRGB device its `zone`
+and `leds` range (IP, device, zone and range together are unique), last known power,
 brightness, RGB color, color temperature, reachability, last-seen time, creation
 time, and optional background-image URL. Status refreshes update the cached
 device state; the database remains the inventory source of truth.
