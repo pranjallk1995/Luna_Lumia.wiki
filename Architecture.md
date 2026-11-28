@@ -253,3 +253,4 @@ Add `https://<your lumia MCP host>/mcp` to your client, such as Claude or ChatGP
 Lights are on the owner's network, so only the owner can find or add them, and schedules and weather and music automations run for the owner alone. Nobody else can see what the lights are doing or reach the owner's network. Others keep their own schemes and settings, but a room or group needs at least one light, so they cannot create those. Consider hiding Lumia from everyone else, since they cannot use it fully.
 
 In the code, `mcp/app/core/tenancy.py` holds who the current request or job acts for, `mcp/app/data/tenants.py` creates and removes each person's schema, and `mcp/app/transport/luna_mcp.py` checks connector tokens and the private token on `/api/` routes. Code that does not say who it acts for raises `NoUserError` rather than reading anyone's data.
+

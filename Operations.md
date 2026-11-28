@@ -11,3 +11,4 @@ docker compose -f ../Luna_Sentia/docker-compose.yaml exec postgres psql -U senti
 The owner's tables are in the schema `u_owner`, so qualify them, as in `SELECT * FROM u_owner.lights`.
 
 The data lives in Sentia's `luna_sentia_postgres_data` volume, so it survives recreating Lumia's containers.
+
