@@ -22,11 +22,16 @@ Lumia discovers compatible bulbs, stores their IP and normalized MAC addresses, 
 
 ## Current features
 
+### The page
+
+- **Home**: a Now bar (the whole house, what is playing, the next schedule, weather and music automation), room tiles that glow in their lights' real colors, groups, and one control panel for what you select. On phones the panel is a bottom sheet and the tabs move to a bar along the bottom.
+- **Schemes** plays on Home's selection, with the weather and music automations beside the library. **Schedules** edits in a panel beside its list. **PC** paints keyboards and case parts, with shortcuts and hotkeys. **Devices** holds setup: adding and finding lights, rooms and groups with their pictures, and every light in one table.
+
 ### Lights and network discovery
 
 - Discover WiZ bulbs without adding them automatically.
 - Persist IP and normalized MAC addresses so known bulbs can be reconciled after DHCP changes.
-- After a router restart, **Find moved lights** on the Lights tab follows every bulb (by MAC) and PC (by its devices) to its new address, and says which lights did not answer.
+- After a router restart, **Find moved lights** on the Devices tab follows every bulb (by MAC) and PC (by its devices) to its new address, and says which lights did not answer.
 - Rename, delete, and refresh lights on demand.
 - Control one light, a room/group, or all lights.
 - Set power, brightness, RGB color, or white temperature from 2200-6500 K.
@@ -37,11 +42,16 @@ Lumia discovers compatible bulbs, stores their IP and normalized MAC addresses, 
 
 ### PC: keyboards key by key, case parts LED by LED
 
-The **PC** tab customises PC lights apart from the room lights:
+The **PC** tab customises PC lights apart from the room lights, one device at a time (pick it from the row at the top):
 
-- **Keyboard:** drawn from its keys' real places, as iCUE reports them. Pick a brush color and press and drag across keys to paint them; the group buttons (WASD, Arrows, Numpad, F-keys, ...) paint many at once, **Rainbow** spreads one across the board, and **Background** colors every key left unpainted.
+- **Keyboard:** drawn from its keys' real places and widths, as iCUE reports them. Pick a brush color and press and drag across keys to paint them; the group chips (WASD, Arrows, Numpad, F-keys, ..., and your shortcut keys, dashed) paint many at once, **Rainbow** spreads one across the board, and **Background** colors every key left unpainted.
 - **Case parts and the mouse:** each a row of its LEDs, painted the same way.
-- **Live** shows each stroke on the device a moment later. **Save as scheme** keeps the pattern as a per-key scheme to play again from this tab, Schemes, a room, or a schedule; **edit** opens a saved one.
+- **Live** shows each stroke on the device a moment later. **Effect** makes the painted keys (or every key, or a group) blink, strobe, breathe, glow, or cycle hues, with **Chase** to run it across them as a wave; the keyboard on screen previews it. **Save as a scheme** keeps the pattern and its effect as a per-key scheme to play again from this tab, Schemes, a room, a schedule, or a hotkey; **edit** opens a saved one.
+
+### Shortcut keys and hotkeys
+
+- **Shortcut keys** are your own named sets of keys ("Copy" for Ctrl and C): **Save painted keys** on the PC tab. They show as dashed chips beside WASD and Arrows, and their names work in schemes and effects.
+- **Hotkeys** are key combinations pressed anywhere on the PC. One opens an app on that PC (Ubuntu, VS Code, Edge, File Explorer, PowerShell as admin, Calculator, Sticky Notes, ...), plays a scheme (press again to stop it), stops what plays, or turns lights off. Record one by pressing the keys. The keyboard's Fn key never reaches Windows, so use Ctrl, Alt, Shift, or Win. They need the iCUE bridge on the PC: see [PC RGB lights](PC-RGB-Lights#hotkeys).
 
 A light can be **part of an OpenRGB device**: one zone (a motherboard's ARGB header) or a range of its LEDs, such as one banner in a chain of case parts. Parts of one device keep each other's colors, so the banners and the fans on one header can each play their own scheme. When several fans hang off one hub, the hub copies one signal to all of them: they share LED numbers, so they take colors together, and only LEDs that some parts have and others lack (a longer fan's last LEDs) can tell them apart.
 
@@ -61,6 +71,7 @@ An assistant can do the same and more: `list_light_leds` gives every key's or LE
 
 - Create solid RGB or white-temperature schemes.
 - Build 2-24 step sequences with brightness, hold times, transitions, and optional looping.
+- Give any step an **effect** while it holds: blink, strobe, breathe, glow, or rainbow, with a speed and an optional second color. One step with an effect is a scheme on its own (**Effect** in New scheme), and plays until stopped. Bulbs dim rather than show dark colors; a blink's dark half switches them off.
 - Apply schemes to all lights, one light, or a room/group.
 - Protect built-in presets while allowing user schemes and transitions to be edited or deleted.
 

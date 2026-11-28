@@ -153,6 +153,30 @@ since the PC is probably off; `find_moved_pc_lights` always runs. A DHCP reserva
 If `.env` gives iCUE bridge tokens per host in `LUNALUMIA_ICUE_TOKENS`, update that PC's
 entry to its new IP too.
 
+### Hotkeys
+
+The iCUE bridge also holds Lumia's hotkeys. It registers each combination with Windows (`RegisterHotKey`), so
+it works wherever it is pressed, whichever app is in front. Windows gives the combination to the bridge instead of that
+app, so pick ones no app needs: `Ctrl+Alt+` and a letter works well. The keyboard's Fn key is handled inside the
+keyboard and never reaches Windows, so it cannot be part of one.
+
+- **Open an app:** the bridge opens it at once, even when Lumia is down. Apps come only from the bridge's own list:
+  `ubuntu`, `vscode`, `edge`, `explorer`, `powershell`, `powershell-admin` (Windows asks to allow it), `terminal`,
+  `calculator`, `sticky-notes`, `notepad`, `task-manager`, `settings`. Lumia names an app and never sends a command,
+  so the bridge's token can open these and nothing else. Add your own in `icue_bridge.json` beside the bridge, then
+  restart the bridge:
+
+  ```json
+  {"apps": {"steam": {"label": "Steam", "run": "C:\\Program Files (x86)\\Steam\\steam.exe"}}}
+  ```
+
+  `run` is what Windows opens (a program on PATH, a full path, a `shell:` or URL target), `args` its arguments,
+  `"admin": true` runs it elevated.
+- **Play a scheme, stop, or turn off:** Lumia waits on the bridge for presses and does it. Pressing a scheme's hotkey
+  again while that scheme plays on all its lights stops it.
+
+A combination another program already holds is refused, and the PC tab shows why next to that hotkey.
+
 ### See them in `docker ps`
 
 Set `LUNALUMIA_ICUE_WATCH` and `LUNALUMIA_OPENRGB_WATCH` in Lumia's `.env` to the PC's address and ports
@@ -171,6 +195,8 @@ for, so a PC that is off never holds Lumia up. Blank addresses: they exit at onc
 | `No iCUE bridge token` or `Unauthorized` | That PC's token is missing or wrong in `.env`. Compare it with `icue_token.txt` |
 | Some keys dark, or flashes then reverts | Two programs drive the device. See above |
 | Keyboard or mouse dark, or flashing, with several `pythonw` processes | More than one bridge is running. Stop them all and start one |
+| A hotkey does nothing, or the PC tab says the bridge has no hotkeys yet | The bridge on the PC is older than Lumia 2.3.0: run `bridge/install.ps1` again |
+| A hotkey shows "not available: another program already uses it" | Pick another combination, or close the program that holds it |
 | Keyboard and mouse flash around a screen saver | iCUE dropped the bridge's session. They should settle by themselves within about 30 seconds |
 | Board shows its own effect while OpenRGB reports Lumia's color | Armoury Crate is still running. See above |
 | A device flickers | Check the scheme first: Candle light and Fireplace flicker on purpose. Stop the scheme to compare |

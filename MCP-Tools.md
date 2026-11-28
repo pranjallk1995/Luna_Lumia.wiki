@@ -56,13 +56,21 @@ already in use.
 
 - `list_schemes`
 - `create_solid_scheme`, `update_solid_scheme`
-- `create_sequence_scheme`, `update_sequence_scheme`
+- `create_sequence_scheme`, `update_sequence_scheme`: steps may carry `effects` (blink, strobe, breathe, glow, rainbow)
+- `create_effect_scheme`: one color that moves on its own until stopped
 - `create_key_scheme`, `update_key_scheme`: per-key and per-LED schemes, still or animated
 - `list_light_leds`, `set_light_leds`: a PC light's keys or LEDs by name and place, and coloring them now
 - `create_transition`, `update_transition`
 - `apply_scheme`, `stop_scheme`
 - `activate_scene`, `stop_scene`
 - `delete_scheme`, `delete_transition`
+
+### Shortcut keys and hotkeys
+
+- `list_shortcuts`: your shortcut keys, hotkeys, the apps each PC can open, and whether its bridge listens
+- `save_shortcut_keys`, `delete_shortcut_keys`: named sets of keys, usable wherever a key or group name is
+- `set_hotkey`, `delete_hotkey`: a combination such as `Ctrl+Alt+V` that opens an app (`action: "open"`, `app: "vscode"`), plays a scheme, stops schemes, or turns lights off
+- `press_hotkey`: do what a hotkey does, to try it
 
 Solid schemes store one color or color temperature with an optional brightness.
 Sequence schemes store ordered steps and may loop. Transitions define the
