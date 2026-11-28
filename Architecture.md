@@ -5,7 +5,7 @@
 ![Luna ecosystem architecture](https://github.com/pranjallk1995/Luna_Lumia/raw/main/docs/images/luna-ecosystem.svg)
 
 <!-- luna-models:start -->
-**Which app uses which model.** All of them run on Luna Sentia, which keeps Socia's chat model on the GPU and lets the others visit; see its [Models](https://github.com/pranjallk1995/Luna_Sentia#models) and [Changing a model](https://github.com/pranjallk1995/Luna_Sentia#changing-a-model).
+**Which app uses which model.** All of them run on Luna Sentia, which keeps Socia's chat model on the GPU and lets the others visit; see its [Models](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#models) and [Changing a model](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#changing-a-model).
 
 | Model | Served by | Used by | Before changing it |
 | --- | --- | --- | --- |
@@ -242,7 +242,7 @@ startup.
 
 ## Users and separate storage
 
-Each person signs in with Google and has their own space in Luna Lumia: the schema `u_<id>` in the `lunalumia` database. It is created the first time they use the app. The owner adds, disables, and deletes people at Luna Sentia's `/admin`, and can hide this app from everyone else there; see [Users and separate storage](https://github.com/pranjallk1995/Luna_Sentia#users-and-separate-storage).
+Each person signs in with Google and has their own space in Luna Lumia: the schema `u_<id>` in the `lunalumia` database. It is created the first time they use the app. The owner adds, disables, and deletes people at Luna Sentia's `/admin`, and can hide this app from everyone else there; see [Users and separate storage](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#users-and-separate-storage).
 
 ### Connecting an MCP client
 
