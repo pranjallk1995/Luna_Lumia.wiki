@@ -177,6 +177,28 @@ keyboard and never reaches Windows, so it cannot be part of one.
 
 A combination another program already holds is refused, and the PC tab shows why next to that hotkey.
 
+### Fan modes
+
+Lumia sets the PC's fans through [FanControl](https://getfancontrol.com): ASUS boards answer fan questions through
+their firmware interface but refuse changes from software, and Armoury Crate's own services are not documented.
+
+1. Install FanControl: `winget install Rem0o.FanControl`.
+2. Open it once **as admin** (Start menu, right-click, Run as administrator). Let it find and calibrate the fans,
+   which saves `userConfig.json` in its Configurations folder. Turn on **Start with Windows** in its settings: it
+   always needs admin, and a plain double-click waits forever.
+3. From an admin PowerShell, run `bridge/install_fans.ps1` (or `install.ps1 -Fans`).
+
+That installs the fan helper (`lumia_fans.ps1`) in Program Files, where only an admin can change it, and starts it as
+admin at every sign-in. For each mode it writes a FanControl configuration (`Lumia Silent.json`, ...) from
+FanControl's own, with the motherboard's fans on manual at that mode's speeds, and loads it with `FanControl.exe -c`.
+The bridge, which stays unelevated, asks it through `fans_request.json` and reads `fans_state.json` in its folder, and
+serves `GET`/`PUT /fans`. Speeds stay at 25% or more, so no fan stops; the graphics card's fans stay with its driver.
+FanControl's motherboard fans may show "no speed sensor": it cannot read their RPM on some boards, but it still sets
+them. If they do not change speed, Armoury Crate's fan service (AsusFanControlService) is setting them back: set it to
+start manually.
+
+Remove it with `bridge/install_fans.ps1 -Uninstall` (as admin); FanControl keeps its last configuration.
+
 ### See them in `docker ps`
 
 Set `LUNALUMIA_ICUE_WATCH` and `LUNALUMIA_OPENRGB_WATCH` in Lumia's `.env` to the PC's address and ports

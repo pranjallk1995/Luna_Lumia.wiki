@@ -72,6 +72,12 @@ already in use.
 - `set_hotkey`, `delete_hotkey`: a combination such as `Ctrl+Alt+V` that opens an app (`action: "open"`, `app: "vscode"`), plays a scheme, stops schemes, or turns lights off
 - `press_hotkey`: do what a hotkey does, to try it
 
+### PC fans
+
+- `get_fan_mode`: each PC's fan mode, its motherboard fans, every mode's speed per fan, and the floor (25%)
+- `set_fan_mode`: switch to `silent`, `standard`, `turbo`, or `full speed`
+- `set_fan_speed`: set some fans (by name or number, such as `"Fan #3"` or `"3"`; all when left out) to a percent, kept as that mode's speed
+
 Solid schemes store one color or color temperature with an optional brightness.
 Sequence schemes store ordered steps and may loop. Transitions define the
 duration and interpolation curve used between steps. Applying a scheme starts

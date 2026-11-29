@@ -24,8 +24,8 @@ Lumia discovers compatible bulbs, stores their IP and normalized MAC addresses, 
 
 ### The page
 
-- **Home**: a Now bar (the whole house, what is playing, the next schedule, weather and music automation), room tiles that glow in their lights' real colors, groups, and one control panel for what you select. On phones the panel is a bottom sheet and the tabs move to a bar along the bottom.
-- **Schemes** plays on Home's selection, with the weather and music automations beside the library. **Schedules** edits in a panel beside its list. **PC** paints keyboards and case parts, with shortcuts and hotkeys. **Devices** holds setup: adding and finding lights, rooms and groups with their pictures, and every light in one table.
+- **Home**: a Now bar (the whole house, what is playing, the next schedule, weather and music automation, and the PC's fan mode), compact room tiles that glow in their lights' real colors, groups as short cards, every light with its own switch, and one control panel for what you select. On phones the panel is a bottom sheet and the tabs move to a bar along the bottom.
+- **Schemes** plays on Home's selection, with the weather and music automations beside the library. **Schedules** edits in a panel beside its list. **PC** paints keyboards and case parts, sets the PC's fans, and holds shortcuts and hotkeys. **Devices** holds setup: adding and finding lights, rooms and groups with their pictures, and every light in one table.
 
 ### Lights and network discovery
 
@@ -60,6 +60,14 @@ The **PC** tab customises PC lights apart from the room lights, one device at a 
 A light can be **part of an OpenRGB device**: one zone (a motherboard's ARGB header) or a range of its LEDs, such as one banner in a chain of case parts. Parts of one device keep each other's colors, so the banners and the fans on one header can each play their own scheme. When several fans hang off one hub, the hub copies one signal to all of them: they share LED numbers, so they take colors together, and only LEDs that some parts have and others lack (a longer fan's last LEDs) can tell them apart.
 
 An assistant can do the same and more: `list_light_leds` gives every key's or LED's name and place, `set_light_leds` colors them now, and `create_key_scheme` saves still or animated per-key schemes (a wave, a ripple from a key), which fade key by key. Keyboards need the iCUE bridge from this release on the PC (`bridge/install.ps1`).
+
+### PC fans
+
+- **Fan modes:** **Silent**, **Standard**, **Turbo**, and **Full speed**, in a Fans box beside the PC tab's devices and in Home's Now bar.
+- **Fan speeds** (on the PC tab, folded until opened): an **All fans** bar with 25 / 50 / 75 / 100% steps, and a tile per motherboard fan whose icon turns with its speed. A change becomes that mode's speed, so each mode is your own preset (35%, 55%, 80%, and 100% to start). No fan goes below 25%, so none stops, the CPU fan included; the graphics card's fans stay with its driver.
+- An assistant can do the same: `get_fan_mode`, `set_fan_mode`, and `set_fan_speed` ("set fan 3 to 60%").
+
+Lumia drives the fans through [FanControl](https://getfancontrol.com) on the PC, since ASUS boards refuse fan changes from software. Setting it up: [PC RGB lights, Fan modes](PC-RGB-Lights#fan-modes).
 
 ### Rooms, groups, and images
 
