@@ -42,11 +42,14 @@ Lumia discovers compatible bulbs, stores their IP and normalized MAC addresses, 
 
 ### PC: keyboards key by key, case parts LED by LED
 
-The **PC** tab customises PC lights apart from the room lights, one device at a time (pick it from the row at the top):
+The **PC** tab customises PC lights apart from the room lights, one device at a time: pick it from the strip at the top (hover a device for its program, model, zone and LEDs; its dot shows its color while it is on).
 
-- **Keyboard:** drawn from its keys' real places and widths, as iCUE reports them. Pick a brush color and press and drag across keys to paint them; the group chips (WASD, Arrows, Numpad, F-keys, ..., and your shortcut keys, dashed) paint many at once, **Rainbow** spreads one across the board, and **Background** colors every key left unpainted.
-- **Case parts and the mouse:** each a row of its LEDs, painted the same way.
-- **Live** shows each stroke on the device a moment later. **Effect** makes the painted keys (or every key, or a group) blink, strobe, breathe, glow, or cycle hues, with **Chase** to run it across them as a wave; the keyboard on screen previews it. **Save as a scheme** keeps the pattern and its effect as a per-key scheme to play again from this tab, Schemes, a room, a schedule, or a hotkey; **edit** opens a saved one.
+- **Keyboard:** drawn from its keys' real places and widths, as iCUE reports them, as keycaps on a keyboard deck. Painted keys glow in their color, with labels that stay readable on light and dark keys. Press and drag across keys to paint them. Under the keyboard, **Paint** chips (Letters, Numbers, F-keys, WASD, Arrows, Numpad, ..., and your shortcut keys, dashed) paint many at once, and **Saved** plays a per-key scheme on this device or opens it with **edit**.
+- **Case parts and the mouse:** a row of large LED bubbles in chain order, painted the same way; a lit LED glows past its bubble.
+- **Live** sits beside the device's name, with how many keys are painted: each stroke reaches the device a moment later. Turn it off to paint first, then **Show**.
+- **The brush panel:** the big swatch is the brush, and clicking it picks any color; twelve bright RGB colors sit under it, and the eraser paints keys back to the unpainted color. **Whole keyboard** sets the unpainted color and brightness, and has **Fill**, **Rainbow** (every hue across the keys) and **Clear**.
+- **Effect** (folded until opened, and open while one plays) makes the painted keys, every key, or a group blink, strobe, breathe, glow, or cycle hues, with **Chase** to run it across them as a wave; the keyboard on screen previews it. **Save as a scheme** keeps the pattern and its effect as a per-key scheme to play again from this tab, Schemes, a room, a schedule, or a hotkey.
+- **Shortcut keys and hotkeys** fold away under the keyboard.
 
 ### Shortcut keys and hotkeys
 
