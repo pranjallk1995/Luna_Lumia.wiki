@@ -44,8 +44,9 @@ Lumia discovers compatible bulbs, stores their IP and normalized MAC addresses, 
 
 The **PC** tab customises PC lights apart from the room lights, one device at a time: pick it from the strip at the top (hover a device for its program, model, zone and LEDs; its dot shows its color while it is on).
 
-- **Keyboard:** drawn from its keys' real places and widths, as iCUE reports them, as keycaps on a keyboard deck. Painted keys glow in their color, with labels that stay readable on light and dark keys. Press and drag across keys to paint them. Under the keyboard, **Paint** chips (Letters, Numbers, F-keys, WASD, Arrows, Numpad, ..., and your shortcut keys, dashed) paint many at once, and **Saved** plays a per-key scheme on this device or opens it with **edit**.
-- **Case parts and the mouse:** a row of large LED bubbles in chain order, painted the same way; a lit LED glows past its bubble.
+- **Keyboard:** drawn from its keys' real places and widths, as iCUE reports them, as keycaps on a keyboard deck. Painted keys glow in their color, with labels that stay readable on light and dark keys. Press and drag across keys to paint them. Under the keyboard, **Paint** chips (**All keys** first, then Letters, Numbers, F-keys, WASD, Arrows, Numpad, ..., and your shortcut keys, dashed) paint many at once. **Saved** lists your per-key schemes as tiles with their colors: play one on this device (the one playing is outlined), open it with the pencil, or delete it with the bin (**Undo** brings it back).
+- **Opens on what it shows:** the per-key scheme playing on the device, or the keys you last painted, which Lumia keeps on the light until it gets a single color.
+- **Case parts and the mouse:** a row of large LED bubbles in chain order, painted the same way (**All LEDs** paints every one); a lit LED glows past its bubble.
 - **Live** sits beside the device's name, with how many keys are painted: each stroke reaches the device a moment later. Turn it off to paint first, then **Show**.
 - **The brush panel:** the big swatch is the brush, and clicking it picks any color; twelve bright RGB colors sit under it, and the eraser paints keys back to the unpainted color. **Whole keyboard** sets the unpainted color and brightness, and has **Fill**, **Rainbow** (every hue across the keys) and **Clear**.
 - **Effect** (folded until opened, and open while one plays) makes the painted keys, every key, or a group blink, strobe, breathe, glow, or cycle hues, with **Chase** to run it across them as a wave; the keyboard on screen previews it. **Save as a scheme** keeps the pattern and its effect as a per-key scheme to play again from this tab, Schemes, a room, a schedule, or a hotkey.
@@ -75,7 +76,8 @@ An assistant can do the same and more: `list_light_leds` gives every key's or LE
 - Create solid RGB or white-temperature schemes.
 - Build 2-24 step sequences with brightness, hold times, transitions, and optional looping.
 - Give any step an **effect** while it holds: blink, strobe, breathe, glow, or rainbow, with a speed and an optional second color. One step with an effect is a scheme on its own (**Effect** in New scheme), and plays until stopped. Bulbs dim rather than show dark colors; a blink's dark half switches them off.
-- Apply schemes to all lights, one light, or a room/group.
+- Apply schemes to all lights, one light, or a room/group. A per-key scheme gives lights without its keys (bulbs, the mouse, case LEDs) its main key color rather than its background; schemes that name LEDs ("LED 1", ...) color them one by one.
+- A name already in use is said plainly, before saving.
 - Protect built-in presets while allowing user schemes and transitions to be edited or deleted.
 
 Built-in solids: Focus, Daylight, Reading, Bedtime, Warm evening, Night light. Built-in sequences: Pulse, Candle light, Fireplace, Party, Ocean, Sunrise. Built-in transitions: Instant, Flicker, Quick fade, Smooth, Slow fade, Long fade.
