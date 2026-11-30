@@ -70,18 +70,36 @@ erDiagram
         int8 light_id PK, FK
         text membership_kind
     }
+    hotkeys {
+        int8 id PK
+        text combo UK
+        text action
+        int8 scene_id FK
+        text target_type
+        int8 target_id
+        bool enabled
+        timestamptz last_pressed
+        timestamptz created_at
+        text app
+    }
+    key_groups {
+        int8 id PK
+        text name UK
+        jsonb keys
+        bpchar color
+        timestamptz created_at
+    }
     light_groups {
         int8 id PK
         text name UK
+        timestamptz created_at
         text background_image_url
         text kind
-        timestamptz created_at
     }
     lights {
         int8 id PK
         text name
         inet ip_address
-        text mac_address UK
         text protocol
         bool is_on
         int2 brightness
@@ -89,10 +107,14 @@ erDiagram
         bool reachable
         timestamptz last_seen
         timestamptz created_at
+        text mac_address
         text background_image_url
         int2 color_temp
         text device
         int4 port
+        text zone
+        text leds
+        jsonb keys
     }
     location {
         int2 id PK
@@ -114,6 +136,10 @@ erDiagram
     }
     music_schemes {
         text mood PK
+        int8 scene_id FK
+    }
+    playing {
+        int8 light_id PK, FK
         int8 scene_id FK
     }
     room_images {
@@ -177,11 +203,14 @@ erDiagram
         text daypart PK
         int8 scene_id FK
     }
-    lights ||--o{ group_members : "light_id"
+    lights ||--o| group_members : "light_id"
     light_groups ||--o{ group_members : "group_id"
     scenes ||--o{ schedules : "scene_id"
     scenes ||--o{ weather_schemes : "scene_id"
     scenes ||--o{ music_schemes : "scene_id"
+    scenes ||--o{ hotkeys : "scene_id"
+    scenes ||--o{ playing : "scene_id"
+    lights ||--o| playing : "light_id"
 ```
 
 ### `lights`
@@ -189,7 +218,8 @@ erDiagram
 One row per discovered or manually added light. It stores the editable name,
 IP address, optional unique MAC address, protocol (`wiz`, `openrgb` or `icue`), PC
 device name (PC devices share their PC's IP), and for a part of an OpenRGB device its `zone`
-and `leds` range (IP, device, zone and range together are unique), last known power,
+and `leds` range (IP, device, zone and range together are unique), the keys or LEDs last painted on
+it (`keys`, each its own color; empty once it shows one color), last known power,
 brightness, RGB color, color temperature, reachability, last-seen time, creation
 time, and optional background-image URL. Status refreshes update the cached
 device state; the database remains the inventory source of truth.
@@ -207,6 +237,19 @@ to at most one room.
 Canonical room keys mapped to HTTP(S) Luna Visia image URLs. These defaults give
 new rooms a suitable image without copying image data into Lumia. Stored light
 or room overrides take priority over the canonical mapping.
+
+### `playing`
+
+The saved scheme playing on each light (`light_id`, `scene_id`), so it plays on after Lumia restarts. A light
+painted by hand or stopped leaves it.
+
+### `key_groups` and `hotkeys`
+
+`key_groups` holds your own named sets of keyboard keys ("Copy" = LeftCtrl, C), each with a color, used like the
+built-in groups (WASD, Arrows) when painting and in per-key schemes. `hotkeys` holds key combinations on the PC
+(`combo`, unique) and what each does when pressed: play a scheme on a target (`scene_id`, `target_type`,
+`target_id`), stop schemes, turn lights off, or open an app the bridge lists (`app`); `enabled` and
+`last_pressed` with them.
 
 ### `scenes` and `transitions`
 
