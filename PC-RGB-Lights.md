@@ -1,9 +1,9 @@
 ## PC RGB lights
 
-Any Windows PC with OpenRGB, iCUE, or both can light up alongside the bulbs. Each device
-becomes one Lumia light that shows one color at a time, so schemes, schedules, weather
-and music work on it. Per-key effects are not supported. White temperatures are shown as
-their RGB equivalent, and brightness scales the color.
+Any Windows PC with OpenRGB, iCUE, or both can light up alongside the bulbs, and with FanControl Lumia also sets its
+fans. Each device becomes a Lumia light, so schemes, schedules, weather and music work on it; keyboards are also
+painted key by key and case parts LED by LED on the PC tab. White temperatures are shown as their RGB equivalent, and
+brightness scales the color.
 
 You add each PC by its IP address. Reserve that address on your router if you can. If the
 PC still gets a new one, Lumia finds it by the devices it offers (see
@@ -13,8 +13,20 @@ PC still gets a new one, Lumia finds it by the devices it offers (see
 | --- | --- | --- | --- |
 | OpenRGB | ASUS boards and [anything else OpenRGB supports](https://openrgb.org/devices.html) | OpenRGB's SDK server | 6742 |
 | iCUE | Corsair keyboards and mice by default | [`bridge/icue_bridge.py`](https://github.com/pranjallk1995/Luna_Lumia/blob/main/bridge/icue_bridge.py) on the PC, because iCUE's SDK only runs on its own machine | 6743 |
+| FanControl | The motherboard's fans | The fan helper beside the bridge (see [Fan modes](https://github.com/pranjallk1995/Luna_Lumia/wiki/PC-RGB-Lights#fan-modes)) | through the bridge |
 
-Lumia does not talk to Armoury Crate. ASUS lighting goes through OpenRGB.
+Lumia does not talk to Armoury Crate. ASUS lighting goes through OpenRGB, and the fans through FanControl.
+
+### Software to install
+
+| Program | Download | Lumia uses it for |
+| --- | --- | --- |
+| Corsair iCUE | [corsair.com/downloads](https://www.corsair.com/us/en/s/downloads) | Corsair keyboards and mice, key by key, and hotkeys |
+| OpenRGB | [openrgb.org/releases](https://openrgb.org/releases.html) | Motherboard ARGB headers, case lights, and other devices |
+| FanControl | [getfancontrol.com](https://getfancontrol.com), or `winget install Rem0o.FanControl` | Fan modes and speeds; it also installs the PawnIO driver |
+
+You need only the ones for your hardware. From Lumia 3.2.0 the PC tab shows each one as **detected** or **not found** on the PC, with
+what is missing.
 
 ### Give each device to one program
 
@@ -193,9 +205,20 @@ admin at every sign-in. For each mode it writes a FanControl configuration (`Lum
 FanControl's own, with the motherboard's fans on manual at that mode's speeds, and loads it with `FanControl.exe -c`.
 The bridge, which stays unelevated, asks it through `fans_request.json` and reads `fans_state.json` in its folder, and
 serves `GET`/`PUT /fans`. Speeds stay at 25% or more, so no fan stops; the graphics card's fans stay with its driver.
-FanControl's motherboard fans may show "no speed sensor": it cannot read their RPM on some boards, but it still sets
-them. If they do not change speed, Armoury Crate's fan service (AsusFanControlService) is setting them back: set it to
-start manually.
+If the fans do not change speed, check these two things:
+
+- **Armoury Crate's fan service** (`AsusFanControlService`) sets them back. Disable it (`Set-Service
+  AsusFanControlService -StartupType Disabled` as admin); Armoury Crate's own fan modes stop working, and an Armoury
+  Crate update may turn it back on.
+- **ASUS 800-series boards with a Nuvoton NCT6701D** (B860, B850, Z890) lock the fan chip's I/O space again every few
+  seconds, and LibreHardwareMonitor, which FanControl uses, never unlocks it on this chip
+  ([issue #2613](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/issues/2613),
+  [pull request #2476](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/pull/2476)). FanControl then reads
+  0 RPM and its speeds are ignored. The fan helper finds the chip when it starts and clears the lock about three times
+  a second, through the PawnIO driver and the signed `LpcIO` module FanControl uses (`bridge/pawnio`), holding
+  LibreHardwareMonitor's bus lock so it never collides with FanControl. Its log (`lumia_fans.log` in the bridge's
+  folder) says "NCT6701D found" when it does this. Lumia 3.1.0 and later; after updating, run `install_fans.ps1`
+  again.
 
 Remove it with `bridge/install_fans.ps1 -Uninstall` (as admin); FanControl keeps its last configuration.
 
