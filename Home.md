@@ -63,7 +63,7 @@ An assistant can do the same and more: `list_light_leds` gives every key's or LE
 
 ### PC fans
 
-- **Fan modes:** **Silent**, **Standard**, **Turbo**, and **Full speed**, in a Fans box beside the PC tab's devices and in Home's Now bar.
+- **Fan modes:** **Silent**, **Standard**, **Turbo**, and **Full** (full speed), in a Fans box beside the PC tab's devices and in Home's Now bar.
 - **Fan speeds** (on the PC tab, folded until opened): an **All fans** bar with 25 / 50 / 75 / 100% steps, and a tile per motherboard fan whose icon turns with its speed. A change becomes that mode's speed, so each mode is your own preset (35%, 55%, 80%, and 100% to start). No fan goes below 25%, so none stops, the CPU fan included; the graphics card's fans stay with its driver.
 - An assistant can do the same: `get_fan_mode`, `set_fan_mode`, and `set_fan_speed` ("set fan 3 to 60%").
 
