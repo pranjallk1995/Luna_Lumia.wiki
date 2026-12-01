@@ -116,3 +116,12 @@ and conversational clients.
   scheme matching for room and light backgrounds.
 - `mcp/app/integrations/vibia.py` - Luna Vibia's playback status, read over the
   shared network.
+
+## Code quality
+
+[Luna Sentia's SonarQube](https://github.com/pranjallk1995/Luna_Sentia/wiki/Operations#sonarqube-code-quality)
+analyses this repository as the project `luna-lumia`: each night, and through GitHub Actions on every push to `main`
+(`.github/workflows/sonar-scan.yml`, which calls Sentia's shared workflow). Each analysis runs the tests under coverage
+in the app's own images first, so the dashboard shows test coverage beside bugs, vulnerabilities and code smells. Run
+it by hand from the **Actions** tab, or locally with `./Luna_Sentia/luna.sh sonar lumia`.
+
