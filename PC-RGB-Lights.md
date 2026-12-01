@@ -106,11 +106,8 @@ the bridge, which talks to iCUE. It needs the
 [Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe), which iCUE
 normally brings along.
 
-To see both in `docker ps`, set `LUNALUMIA_ICUE_WATCH` and `LUNALUMIA_OPENRGB_WATCH` in Lumia's `.env`
-to the PC's address and ports (`192.168.1.15:6743`, `192.168.1.15:6742`). `luna.sh start` then
-starts `luna_lumia-corsair-1` and `luna_lumia-pc-rgb-1`, containers that only check every 30
-seconds that each port answers: healthy, or unhealthy when the PC is off or the keeper has not
-restarted it yet. They are not waited for, so a PC that is off never holds Lumia up.
+To see them in `docker ps`, set `LUNALUMIA_ICUE_WATCH` and `LUNALUMIA_OPENRGB_WATCH` in Lumia's `.env`
+to the PC's address and ports; see [See them in `docker ps`](#see-them-in-docker-ps).
 
 | Option | Default | Use |
 | --- | --- | --- |
@@ -229,6 +226,11 @@ Set `LUNALUMIA_ICUE_WATCH` and `LUNALUMIA_OPENRGB_WATCH` in Lumia's `.env` to th
 `luna_lumia-pc-rgb-1`, containers that only check every 30 seconds that each port answers: healthy, or
 unhealthy when the PC is off or the keeper has not restarted the bridge or OpenRGB yet. They are not waited
 for, so a PC that is off never holds Lumia up. Blank addresses: they exit at once.
+
+`luna_lumia-fancontrol-1` watches fan control: it asks the bridge for the fan state with the bridge's token,
+and is healthy only while the fan helper has answered within the last minute and FanControl answers, so it
+turns unhealthy when the helper stops or FanControl closes even though the bridge still runs. It uses the
+bridge's address (`LUNALUMIA_FANS_WATCH`, else `LUNALUMIA_ICUE_WATCH`).
 
 ### Troubleshooting
 

@@ -12,3 +12,11 @@ The owner's tables are in the schema `u_owner`, so qualify them, as in `SELECT *
 
 The data lives in Sentia's `luna_sentia_postgres_data` volume, so it survives recreating Lumia's containers.
 
+
+## Docker Swarm
+
+Luna Lumia runs as the Docker Swarm stack `luna_lumia` (`docker-stack.yaml`): its page twice, a master and a
+backup behind Luna Sentia's proxy, so updating Lumia never takes the page down, and its backend once, replacing
+itself start-first, since it plays schemes, runs schedules and listens for hotkeys. `./luna.sh start lumia`
+updates it; `./luna.sh status lumia` lists its services. Never `docker compose up` its `mcp` or `ui`: the proxy
+holds ports 18002 and 18502. See [Docker Swarm](https://github.com/pranjallk1995/Luna_Sentia/wiki/Operations#docker-swarm-updates-without-downtime) in Sentia's wiki.
