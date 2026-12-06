@@ -46,6 +46,12 @@ The last two follow a PC whose IP changed. See [When the PC's IP changes](https:
 - `add_lights_to_group`, `remove_light_from_group`
 - `list_room_images`, `update_room_image` (a Luna Visia picture set on a room type, room, or light is tagged `luna lumia` in Visia when `LUNAVISIA_COMPANION_TOKEN` matches Visia's; the result's `visia_tag` says how it went)
 - `set_light_background_image`, `clear_light_background_image`, `set_room_background_image`
+- `get_image_prompt` (`kind` and `subject`, e.g. "a smart LED bulb"): the prompt for a new device or room picture in
+  Lumia's look, so an assistant's pictures match the others. Store the result with Luna Visia's `upload_image`, then
+  set its `public_url` with the tools above
+- `draw_image` (`kind` light, room or group, `item_id`, optional `details`) and `get_image_drawing`: for an assistant
+  that cannot make images, Luna Sentia's image model draws the picture on this machine's GPU in Lumia's look, stores it
+  in Luna Visia and sets it on the card. The cards' **Draw** button does the same. Needs Sentia 2.3.0 or later
 
 Rooms enforce exclusive membership; reusable groups allow overlaps. Room and
 light image tools accept HTTP(S) image URLs. Automatic room-image selection uses

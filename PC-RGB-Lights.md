@@ -100,7 +100,10 @@ Lumia's connections. When Lumia runs in Docker on this same PC under WSL, use
 own copy in `%LOCALAPPDATA%\LunaLumia\icue-bridge`, verifies its downloads, and adds a
 keeper (`lumia_keeper.ps1`) to Windows startup. The keeper checks every 30 seconds that the
 bridge and OpenRGB's server are listening and starts whichever is not, restarting an OpenRGB
-opened without its server, so neither needs a reboot after it stops. It logs to
+opened without its server, so neither needs a reboot after it stops. An OpenRGB that hangs while its server
+still listens fools the keeper; from Lumia 3.4.0 the OpenRGB card's **Restart OpenRGB** button ends it through the
+bridge (`POST /openrgb/restart`, token required; reinstall the bridge to get it), and the keeper starts it again
+with its server. It logs to
 `lumia_keeper.log` beside the bridge. Running iCUE is not enough on its own: Lumia talks to
 the bridge, which talks to iCUE. It needs the
 [Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe), which iCUE
@@ -162,6 +165,10 @@ since the PC is probably off; `find_moved_pc_lights` always runs. A DHCP reserva
 If `.env` gives iCUE bridge tokens per host in `LUNALUMIA_ICUE_TOKENS`, update that PC's
 entry to its new IP too.
 
+From Lumia 3.4.0, when nothing on the PC answers, the PC tab's software panel says **PC moved or is off** with a
+**Find PC** button instead of three *not found* cards. Find PC runs the same scan and moves the lights to the new
+address; the panel checks again every 15 seconds, so it clears by itself when the PC is back.
+
 ### Hotkeys
 
 The iCUE bridge also holds Lumia's hotkeys. It registers each combination with Windows (`RegisterHotKey`), so
@@ -171,12 +178,13 @@ keyboard and never reaches Windows, so it cannot be part of one.
 
 - **Open an app:** the bridge opens it at once, even when Lumia is down. Apps come only from the bridge's own list:
   `ubuntu`, `vscode`, `edge`, `explorer`, `powershell`, `powershell-admin` (Windows asks to allow it), `terminal`,
-  `calculator`, `sticky-notes`, `notepad`, `task-manager`, `settings`. Lumia names an app and never sends a command,
+  `calculator`, `sticky-notes`, `notepad`, `task-manager`, `settings`, and (from Lumia 3.4.0) `steam`, which opens
+  `steam://open/main` when Steam is not in Program Files. Lumia names an app and never sends a command,
   so the bridge's token can open these and nothing else. Add your own in `icue_bridge.json` beside the bridge, then
   restart the bridge:
 
   ```json
-  {"apps": {"steam": {"label": "Steam", "run": "C:\\Program Files (x86)\\Steam\\steam.exe"}}}
+  {"apps": {"discord": {"label": "Discord", "run": "%LOCALAPPDATA%\\Discord\\Update.exe", "args": "--processStart Discord.exe"}}}
   ```
 
   `run` is what Windows opens (a program on PATH, a full path, a `shell:` or URL target), `args` its arguments,
@@ -248,6 +256,8 @@ bridge's address (`LUNALUMIA_FANS_WATCH`, else `LUNALUMIA_ICUE_WATCH`).
 | Board shows its own effect while OpenRGB reports Lumia's color | Armoury Crate is still running. See above |
 | A device flickers | Check the scheme first: Candle light and Fireplace flicker on purpose. Stop the scheme to compare |
 | Device has no LEDs | Size its zones in OpenRGB |
+| OpenRGB is open and listening but the lights ignore Lumia | OpenRGB hung. Press **Restart OpenRGB** on the PC tab's OpenRGB card |
+| The PC tab says "PC moved or is off" | The PC is off, asleep, or has a new IP. Press **Find PC** |
 | Lights went off by themselves | OpenRGB was rescanned or restarted. Apply a scheme again |
 
 The bridge logs to `icue_bridge.log` beside it. Run its tests on any machine, with no iCUE
