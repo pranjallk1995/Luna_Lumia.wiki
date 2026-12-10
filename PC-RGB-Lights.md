@@ -100,7 +100,7 @@ Lumia's connections. When Lumia runs in Docker on this same PC under WSL, use
 own copy in `%LOCALAPPDATA%\LunaLumia\icue-bridge`, verifies its downloads, and adds a
 keeper (`lumia_keeper.ps1`) to Windows startup. The keeper checks every 30 seconds that the
 bridge and OpenRGB's server are listening and starts whichever is not, restarting an OpenRGB
-opened without its server, so neither needs a reboot after it stops. An OpenRGB that hangs while its server
+opened without its server, so neither needs a reboot after it stops. With [fan modes](https://github.com/pranjallk1995/Luna_Lumia/wiki/PC-RGB-Lights#fan-modes) set up, it also restarts the fan helper's scheduled task when the helper's heartbeat is more than 90 seconds old (Lumia 3.4.1 and later). An OpenRGB that hangs while its server
 still listens fools the keeper; from Lumia 3.4.0 the OpenRGB card's **Restart OpenRGB** button ends it through the
 bridge (`POST /openrgb/restart`, token required; reinstall the bridge to get it), and the keeper starts it again
 with its server. It logs to
@@ -206,7 +206,7 @@ their firmware interface but refuse changes from software, and Armoury Crate's o
 3. From an admin PowerShell, run `bridge/install_fans.ps1` (or `install.ps1 -Fans`).
 
 That installs the fan helper (`lumia_fans.ps1`) in Program Files, where only an admin can change it, and starts it as
-admin at every sign-in. For each mode it writes a FanControl configuration (`Lumia Silent.json`, ...) from
+admin at every sign-in. A failed step (a file the bridge is reading just then, a log it cannot write) is logged and the helper carries on; if it stops or hangs anyway, the bridge's keeper restarts its task within about two minutes and notes it in `lumia_keeper.log`. Both are from Lumia 3.4.1: after updating, run `install.ps1 -Fans` again as admin so the keeper and the helper are both new. For each mode it writes a FanControl configuration (`Lumia Silent.json`, ...) from
 FanControl's own, with the motherboard's fans on manual at that mode's speeds, and loads it with `FanControl.exe -c`.
 The bridge, which stays unelevated, asks it through `fans_request.json` and reads `fans_state.json` in its folder, and
 serves `GET`/`PUT /fans`. Speeds stay at 25% or more, so no fan stops; the graphics card's fans stay with its driver.
